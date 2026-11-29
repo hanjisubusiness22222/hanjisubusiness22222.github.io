@@ -32,7 +32,7 @@
     <!-- 빠른 바로가기 탭 네비게이션 -->
     <nav class="console-nav" aria-label="개인 홈페이지 및 관리자 기능 메뉴">
       <a href="#section-about" class="nav-tab active" data-tab="about">
-        <span class="tab-icon">👤</span> 소개·포트폴리오·회고
+        <span class="tab-icon">👤</span> 소개·포트폴리오
       </a>
       <a href="#section-kakao" class="nav-tab" data-tab="kakao">
         <span class="tab-icon">💬</span> 1. 카톡 공지
@@ -49,10 +49,7 @@
     </nav>
 
     <div class="header-right">
-      <a href="https://mv-pproject.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-header-action btn-header-final" title="최종 프로젝트(플래닛 독서학교 연말모임 홈페이지) 열기">
-        <span>🪐</span> <span>최종 프로젝트 열기 ↗</span>
-      </a>
-      <button type="button" class="btn-header-action" id="btnSyncGoogleNow" title="구글 시트 회원 DB 즉시 동기화">
+      <button type="button" class="btn-header-action" id="btnSyncGoogleNow" title="구글 시트 회원·회계 DB 즉시 동기화">
         <span class="sync-icon">🔄</span> <span class="sync-text">시트 동기화</span>
       </button>
     </div>
@@ -61,7 +58,7 @@
   <main class="console-main">
 
     <!-- ===================================================================
-         👤 개인 홈페이지 본문: 자기소개 · 관심 분야 · 최종 프로젝트 링크 · 학기 회고
+         👤 개인 홈페이지 본문: 자기소개 · 관심 분야 · 프로젝트 포트폴리오 · 회고
          =================================================================== -->
     <section id="section-about" class="personal-home-section">
       <!-- 1) 자기소개 & 프로필 헤더 -->
@@ -72,18 +69,18 @@
             <h1 class="personal-name-title">안녕하세요, 실생활의 운영 불편을 웹으로 줄여나가는 <span>한지수</span>입니다.</h1>
           </div>
           <div class="personal-quick-links">
-            <a href="https://mv-pproject.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-personal-primary">
-              🪐 최종 프로젝트 바로가기 ↗
+            <a href="#weekendMasterBar" class="btn-personal-primary">
+              ⬇️ 운영 콘솔 바로가기
             </a>
-            <a href="https://github.com/hanjisubusiness22222/MVPproject" target="_blank" rel="noopener noreferrer" class="btn-personal-outline">
-              🐙 최종 프로젝트 GitHub ↗
+            <a href="https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io" target="_blank" rel="noopener noreferrer" class="btn-personal-outline">
+              🐙 GitHub 저장소 ↗
             </a>
           </div>
         </div>
         <p class="personal-bio-text">
-          독서모임을 운영하고 참여하면서 매주 반복되는 공지 작성, 참가 신청 취합, 회비 내역 공유, 연말 행사 준비 같은 자잘한 수작업을 직접 겪었습니다.
-          거창한 기술보다 <strong>실제 모임 운영진과 참가자가 스마트폰과 PC에서 로그인 없이 바로 열어 쓸 수 있는 실용적인 웹 도구</strong>를 만드는 데 집중하고 있습니다.
-          이번 학기에는 정기모임 운영자용 콘솔(본 페이지)에서 출발해, 참가자 신청·학생증 발급·AI 문의·자리 배치·정산을 하나로 잇는 최종 프로젝트까지 단계적으로 완성했습니다.
+          독서모임을 운영하고 참여하면서 매주 반복되는 주말 모임 공지 작성, 등록 회원 확인, 회비 입출금 내역 공유 같은 자잘한 수작업을 직접 겪었습니다.
+          거창한 기술보다 <strong>실제 모임 운영진과 회원이 스마트폰과 PC에서 로그인 없이 바로 열어 쓸 수 있는 실용적인 웹 도구</strong>를 만드는 데 관심이 많으며,
+          현장의 반복 업무를 한 화면으로 통합한 <strong>BookLink 독서모임 운영 콘솔</strong>을 기획·개발했습니다.
         </p>
 
         <!-- 2) 관심 분야 3열 카드 -->
@@ -96,78 +93,71 @@
               <p>매주 바뀌는 주말 날짜 계산, 카카오톡·네이버 카페 서식 변환, 다중 공지 채널 관리를 한 화면으로 묶어 운영진의 반복 시간을 줄이는 도구를 설계합니다.</p>
             </article>
             <article class="personal-interest-item">
-              <span class="interest-tag">02 · Serverless &amp; Sheet DB</span>
-              <h3>스프레드시트 기반 실시간 데이터 연동</h3>
-              <p>비개발자 운영진도 익숙한 Google Sheets를 단일 데이터 원본으로 삼고, Apps Script·Supabase·GitHub Actions로 웹 화면과 안전하게 동기화합니다.</p>
+              <span class="interest-tag">02 · Sheet DB &amp; Transparency</span>
+              <h3>스프레드시트 기반 투명한 데이터 공유</h3>
+              <p>비개발자 운영진도 익숙한 Google Sheets를 단일 데이터 원본으로 삼고, GitHub Actions와 웹 대시보드로 회원 명단·회계 현황을 투명하게 공개합니다.</p>
             </article>
             <article class="personal-interest-item">
               <span class="interest-tag">03 · Mobile UX &amp; Verification</span>
               <h3>모바일(375px) 사용성과 현장 검증</h3>
-              <p>휴대전화 화면에서 가로 넘침 없이 모든 입력과 표가 읽히는지 점검하고, 시크릿 창·빈 결과·오류 상황에서도 안내가 끊기지 않는 사용자 경험을 중요하게 생각합니다.</p>
+              <p>휴대전화 화면에서 가로 넘침 없이 모든 입력과 표가 읽히는지 점검하고, 시크릿 창·빈 결과 상황에서도 안내가 끊기지 않는 사용자 경험을 중요하게 생각합니다.</p>
             </article>
           </div>
         </div>
 
-        <!-- 3) 프로젝트 포트폴리오 (최종 프로젝트 링크 + 개인 홈페이지 콘솔) -->
+        <!-- 3) 프로젝트 포트폴리오 -->
         <div class="personal-subsection" id="section-projects">
-          <h2 class="personal-subheading">🚀 학기 프로젝트 포트폴리오</h2>
+          <h2 class="personal-subheading">🚀 프로젝트 포트폴리오</h2>
           <div class="personal-project-grid">
-            <!-- 최종 프로젝트 카드 -->
+            <!-- 현재 완성 프로젝트 카드 -->
             <article class="personal-project-card featured-final-card">
               <div class="project-card-top">
-                <span class="project-badge-final">★ 기말 최종 프로젝트 · 배포 완료</span>
-                <span class="project-tech-stack">React · TypeScript · Vercel · Google Apps Script · Supabase · Upstage Solar</span>
-              </div>
-              <h3>🪐 플래닛 독서학교 — 2026 연말모임 통합 신청·운영 홈페이지</h3>
-              <p>
-                독서모임 연말 총결산 파티를 위해 참가자용 초대장·크로키 아바타 학생증 발급·참가 신청·AI 교무실 챗봇 상담·한 줄 방명록과,
-                운영진용 구글 시트 실시간 출석부·분단 자리 배치(<code>#seat</code>)·학생증 인쇄소(<code>#print</code>)·1/N 영수증 정산기(<code>#settlement</code>)를 통합 구현한 웹 서비스입니다.
-              </p>
-              <div class="project-card-actions">
-                <a href="https://mv-pproject.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-live">
-                  🌐 최종 프로젝트 공개 URL 열기 ↗
-                </a>
-                <a href="https://github.com/hanjisubusiness22222/MVPproject" target="_blank" rel="noopener noreferrer" class="btn-project-repo">
-                  🐙 GitHub 저장소 (README) ↗
-                </a>
-              </div>
-            </article>
-
-            <!-- 개인 홈페이지 프로젝트 카드 -->
-            <article class="personal-project-card">
-              <div class="project-card-top">
-                <span class="project-badge-current">✔ 개인 홈페이지 과제 · 현재 페이지</span>
+                <span class="project-badge-current">✔ 운영 중 · 완성</span>
                 <span class="project-tech-stack">HTML5 · CSS3 · Vanilla JS · Google Sheets 연동 · GitHub Actions</span>
               </div>
               <h3>📚 BookLink — 주말 정기 독서모임 통합 운영 콘솔</h3>
               <p>
                 매주 토·일 자유책 정기모임 일정을 자동 계산해 카카오톡·네이버 카페 공지문을 동시에 생성하고,
-                로그인 없이 조회되는 실시간 회원 명단과 개인정보 마스킹 회계 장부 대시보드를 한 페이지에서 제공하는 운영자용 콘솔입니다.
+                회계 장부 시트와 단일 원본으로 연동되는 등록 회원 명단 및 회비 투명성 대시보드를 한 페이지에서 제공하는 웹 콘솔입니다.
               </p>
               <div class="project-card-actions">
-                <a href="#weekendMasterBar" class="btn-project-scroll">
-                  ⬇️ 아래 운영 콘솔 바로 이동
+                <a href="#weekendMasterBar" class="btn-project-live">
+                  ⬇️ 아래 운영 콘솔 바로 써보기
                 </a>
                 <a href="https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io" target="_blank" rel="noopener noreferrer" class="btn-project-repo">
-                  🐙 개인 홈페이지 저장소 ↗
+                  🐙 GitHub 저장소 (README) ↗
                 </a>
+              </div>
+            </article>
+
+            <!-- 준비 중 프로젝트 카드 -->
+            <article class="personal-project-card" style="background:#f8fafc; border-style:dashed;">
+              <div class="project-card-top">
+                <span style="background:#fef3c7; color:#92400e; border:1px solid #fde68a; font-size:0.74rem; font-weight:800; padding:3px 10px; border-radius:999px;">⏳ 준비 중</span>
+                <span class="project-tech-stack">향후 확장 예정</span>
+              </div>
+              <h3 style="color:#475569;">📅 모임 일정 캘린더(.ics) &amp; 자유책 토론 질문 추천 도구</h3>
+              <p>
+                공지된 주말 독서모임 일정을 클릭 한 번으로 개인 캘린더에 등록하고, 회원이 가져온 자유 도서 키워드에 맞춰 토론 질문을 추천해 주는 보조 도구를 준비하고 있습니다.
+              </p>
+              <div class="project-card-actions">
+                <span style="display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; font-size:0.82rem; font-weight:700; background:#e2e8f0; color:#64748b;">
+                  개발 예정 (준비 중)
+                </span>
               </div>
             </article>
           </div>
         </div>
 
-        <!-- 4) 학기 회고 -->
+        <!-- 4) 제작 및 개선 회고 -->
         <div class="personal-subsection" id="section-retrospective">
-          <h2 class="personal-subheading">📝 2026학년도 2학기 학기 회고</h2>
+          <h2 class="personal-subheading">📝 제작 및 개선 회고</h2>
           <div class="retrospective-box">
             <p>
-              이번 학기 <strong>기술개발연구프로젝트</strong> 수업을 시작할 때만 해도 AI에게 기능을 요청하면 금방 완성된 서비스가 나올 것이라 생각했습니다. 하지만 학기 초 개인 홈페이지(BookLink 운영 콘솔)를 배포한 뒤 피드백을 받아보면서, 내 브라우저에서는 잘 보이던 구글 시트가 다른 사람의 시크릿 창에서는 비어 있거나 로그인 화면으로 넘어가고, 휴대전화(375px) 폭에서는 상단 탭과 입력 상자가 화면 밖으로 넘치는 문제를 직접 마주했습니다.
+              처음 개인 홈페이지를 배포했을 때는 내 브라우저에서 화면이 잘 열리면 완성이라고 생각했습니다. 하지만 피드백을 통해 시크릿 창에서는 테스트 시트가 비어 보이거나 외부 링크가 로그인 화면으로 넘어가고, 휴대전화(375px) 폭에서는 상단 탭과 편집 상자가 화면 밖으로 넘치는 문제를 직접 확인했습니다.
             </p>
             <p>
-              이 경험을 계기로 중간 MVP와 기말 최종 프로젝트(<strong>플래닛 독서학교 연말모임 홈페이지</strong>)를 만들 때는 개발 방식이 크게 달라졌습니다. 단순히 화면을 화려하게 채우는 대신, 실제 모임 회원이 링크를 눌렀을 때 신청부터 학생증 저장까지 막히는 구간이 없는지, 구글 시트 원본 데이터와 더미 데이터가 꼬이지 않는지, AI 챗봇이 행사 외 질문이나 관리자 정보를 안전하게 거절하는지를 하나씩 손으로 눌러가며 검증했습니다.
-            </p>
-            <p>
-              한 학기 동안 운영진용 공지·회계 도구에서 출발해 참가자와 운영진이 함께 쓰는 연말모임 웹 서비스까지 완성해 보면서, AI는 코드를 빠르게 만들어 주는 도구일 뿐 <strong>실제 사용자의 환경(모바일 폭, 비로그인 상태, 잘못된 입력)에서 끝까지 책임지고 확인·수정하는 일은 결국 만드는 사람의 몫</strong>이라는 점을 가장 깊이 배웠습니다.
+              이를 보완하면서 자기소개와 관심 분야를 본문 최상단에 명확히 배치하고, 깨지거나 로그인이 필요하던 예시 링크를 걷어냈으며, 회계 장부 구글 시트 하나만으로 등록 회원 명단과 재정 현황이 함께 동기화되도록 구조를 단순하게 정리했습니다. AI가 만들어 준 초안이라도 <strong>실제 모바일 화면과 비로그인 환경에서 직접 눌러보며 끝까지 검증·수정하는 과정</strong>이 가장 중요하다는 점을 배웠습니다.
             </p>
           </div>
         </div>
@@ -268,15 +258,15 @@
               </div>
             </div>
 
-            <!-- 신청 URL & 문의 URL 설정부 (실제 로그인 없이 열리는 최종 프로젝트 연동) -->
+            <!-- 회원 명단 확인 URL & 회비 장부 URL 설정부 (로그인 없이 열리는 본 페이지 섹션 연동) -->
             <div class="form-grid-2" style="margin-top:12px; margin-bottom:12px;">
               <div class="form-group">
-                <label for="kakaoApplyUrl" style="font-size:0.83rem; font-weight:700; color:#334155;">🔗 ② 모임 신청 페이지 URL (실작동 연동)</label>
-                <input type="text" id="kakaoApplyUrl" value="https://mv-pproject.vercel.app/#apply" placeholder="예: https://mv-pproject.vercel.app/#apply" style="font-size:0.85rem; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; width:100%;">
+                <label for="kakaoApplyUrl" style="font-size:0.83rem; font-weight:700; color:#334155;">🔗 ② 등록 회원 명단 확인 URL</label>
+                <input type="text" id="kakaoApplyUrl" value="https://hanjisubusiness22222.github.io/#section-sheet" placeholder="예: https://hanjisubusiness22222.github.io/#section-sheet" style="font-size:0.85rem; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; width:100%;">
               </div>
               <div class="form-group">
-                <label for="kakaoContactUrl" style="font-size:0.83rem; font-weight:700; color:#334155;">💬 * 온라인 문의·안내 페이지 URL</label>
-                <input type="text" id="kakaoContactUrl" value="https://mv-pproject.vercel.app/#official" placeholder="예: https://mv-pproject.vercel.app/#official" style="font-size:0.85rem; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; width:100%;">
+                <label for="kakaoContactUrl" style="font-size:0.83rem; font-weight:700; color:#334155;">💰 * 회비 장부 투명 공개 URL</label>
+                <input type="text" id="kakaoContactUrl" value="https://hanjisubusiness22222.github.io/#section-accounting" placeholder="예: https://hanjisubusiness22222.github.io/#section-accounting" style="font-size:0.85rem; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; width:100%;">
               </div>
             </div>
 
@@ -372,8 +362,8 @@
                       <!-- JS 렌더링 -->
                     </div>
                     <div class="kt-action-buttons">
-                      <a href="https://mv-pproject.vercel.app/#apply" target="_blank" rel="noopener noreferrer" class="kt-btn-action" id="ktBtnPreviewApply" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;">🪐 독서모임 신청 페이지 바로가기</a>
-                      <a href="https://mv-pproject.vercel.app/#official" target="_blank" rel="noopener noreferrer" class="kt-btn-action" id="ktBtnPreviewContact" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;">💬 온라인 교무실 문의·상담 열기</a>
+                      <a href="https://hanjisubusiness22222.github.io/#section-sheet" class="kt-btn-action" id="ktBtnPreviewApply" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;">📊 등록 회원 명단 바로보기</a>
+                      <a href="https://hanjisubusiness22222.github.io/#section-accounting" class="kt-btn-action" id="ktBtnPreviewContact" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;">💰 회비 장부 대시보드 열기</a>
                     </div>
                     <span class="kt-time-stamp" id="ktTimeStamp">오후 2:00</span>
                   </div>
@@ -791,6 +781,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261129_03"></script>
+  <script src="app.js?v=20261129_04"></script>
 </body>
 </html>

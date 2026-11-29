@@ -268,21 +268,21 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
 
   function buildKakaoNoticeText(dateStr) {
-    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://mv-pproject.vercel.app/#apply";
-    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://mv-pproject.vercel.app/#official";
+    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://hanjisubusiness22222.github.io/#section-sheet";
+    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://hanjisubusiness22222.github.io/#section-accounting";
 
-    return `[${dateStr}] 모임신청 안내
+    return `[${dateStr}] 주말 정기 독서모임 안내
  
-①가입한 플랫폼에서 <참석> 표시 
+① 가입한 플랫폼에서 <참석> 표시 
  
-②모임 신청 <독서모임 신청 페이지>
+② 등록 회원 명단 확인
 ${applyUrl}
-미 응답시 참석이 제한될 수 있습니다.
+미등록 시 참석이 제한될 수 있습니다.
 
-* 문의 및 안내 페이지
+* 실시간 회비 장부 투명 공개
 ${contactUrl}
 
-💫신청 방식 변경으로 인해, 기존 회원분들도 새롭게 등록해야하니 꼭 확인해 주세요💫`;
+💫 각자 읽고 싶은 자유 도서 1권을 지참해 참석해 주세요 💫`;
   }
 
   function updateKakaoPreview() {
@@ -297,7 +297,7 @@ ${contactUrl}
     );
     ktBubbleText.innerHTML = htmlWithLinks;
 
-    const firstLine = text.split("\n")[0] || "[10/03, 04] 모임신청 안내";
+    const firstLine = text.split("\n")[0] || "[10/03, 04] 주말 정기 독서모임 안내";
     if (ktPinTitle) {
       ktPinTitle.textContent = firstLine;
     }
@@ -321,8 +321,8 @@ ${contactUrl}
     if (ktTimeStamp) ktTimeStamp.textContent = `${ampms} ${displayHour}:${minutes}`;
 
     // 미리보기 버튼 링크 연동
-    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://mv-pproject.vercel.app/#apply";
-    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://mv-pproject.vercel.app/#official";
+    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://hanjisubusiness22222.github.io/#section-sheet";
+    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://hanjisubusiness22222.github.io/#section-accounting";
     if (ktBtnPreviewApply) ktBtnPreviewApply.href = applyUrl;
     if (ktBtnPreviewContact) ktBtnPreviewContact.href = contactUrl;
   }
@@ -377,8 +377,8 @@ ${contactUrl}
     const dayName = isSat ? "토요일" : "일요일";
     const cfg = naverSettings[dayType];
     const place = cfg.place;
-    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://mv-pproject.vercel.app/#apply";
-    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://mv-pproject.vercel.app/#official";
+    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://hanjisubusiness22222.github.io/#section-sheet";
+    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://hanjisubusiness22222.github.io/#section-accounting";
 
     return `${dayName} 독서모임
 
@@ -393,12 +393,12 @@ ${cfg.locationName} 독서모임은 자유책으로 진행합니다.
 모임에서 그 책을 소개하는 방식입니다.
 
 
+등록 회원 명단 확인 :
 ${applyUrl}
 
-신청 방법 : 상단 링크 클릭 -> 모임 신청 페이지에서 신청서 작성
-신청기간 : 모임날 10분 전까지 언제든 :)
+참석 안내 : 모임 시작 10분 전까지 도착 부탁드립니다 :)
 
-* 문의 및 안내 페이지
+* 실시간 회비 장부 확인
 ${contactUrl}`;
   }
 
