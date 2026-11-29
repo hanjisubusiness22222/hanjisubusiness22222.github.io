@@ -7,7 +7,7 @@
   <title>BookLink Admin - 독서모임 통합 관리 콘솔</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261129_02">
+  <link rel="stylesheet" href="style.css?v=20261129_06">
   <script>
     try {
       ['booklink_members_v1', 'booklink_members_v2', 'booklink_members_v3', 'booklink_members_v4', 'booklink_members_v5'].forEach(function(k){ localStorage.removeItem(k); });
@@ -45,6 +45,9 @@
       </a>
       <a href="#section-accounting" class="nav-tab" data-tab="accounting">
         <span class="tab-icon">💰</span> 4. 회계 장부
+      </a>
+      <a href="#section-books" class="nav-tab" data-tab="books">
+        <span class="tab-icon">📸</span> 5. 책 사진 정리
       </a>
     </nav>
 
@@ -767,6 +770,91 @@
 
     </section>
 
+    <!-- ===================================================================
+         STEP 5) 📸 모임 책 사진 → 저자 - 책제목 자동 정리기 (Open HASA Vision)
+         =================================================================== -->
+    <section id="section-books" class="console-section">
+      <div class="section-title-bar">
+        <span class="badge-role sheet-badge" style="background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; display:inline-block; align-self:flex-start;">STEP 5 · AI BOOK COVER ORGANIZER</span>
+        <h2>📸 모임 책 사진 → 저자 - 책제목 자동 정리기</h2>
+        <p>독서모임에서 찍은 책 표지 사진(한 번에 1장씩, 한 장에 여러 권 촬영도 가능)을 올리면 비전 AI가 <strong>저자 - 책제목</strong> 형식으로 자동 추출해 누적 정리해 줍니다.</p>
+      </div>
+
+      <div class="broadcast-main-grid">
+        <!-- 좌측: 사진 업로드 & 미리보기 카드 -->
+        <div class="editor-panel-card">
+          <div class="editor-head">
+            <div>
+              <span style="background:#f3e8ff; color:#6b21a8; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:4px;">PHOTO UPLOADER</span>
+              <h3>📷 책 표지 사진 올리기 (1장 단위)</h3>
+            </div>
+            <button type="button" id="btnResetBookPhoto" class="btn-sample-tag" style="display:none;">다른 사진 선택</button>
+          </div>
+
+          <div class="book-upload-zone" id="bookUploadZone">
+            <input type="file" id="bookPhotoInput" accept="image/jpeg,image/png,image/webp" aria-label="책 표지 사진 파일 선택" class="book-file-input">
+            <div id="bookUploadPrompt" class="book-upload-prompt">
+              <span style="font-size:2.2rem;">📸</span>
+              <strong style="font-size:0.96rem; color:#0f172a;">클릭하거나 책 사진을 이곳에 끌어다 놓으세요</strong>
+              <span style="font-size:0.8rem; color:#64748b;">JPG · PNG · WEBP 지원 (자동 경량 압축 전송 · 여러 장은 1장씩 차례로 추가)</span>
+            </div>
+
+            <div id="bookPreviewWrap" class="book-preview-wrap" style="display:none;">
+              <img id="bookPreviewImg" src="" alt="업로드한 책 사진 미리보기" class="book-preview-img">
+              <div id="bookPreviewMeta" class="book-preview-meta"></div>
+            </div>
+          </div>
+
+          <button type="button" id="btnExtractBooks" class="btn-book-extract" disabled>
+            <span>✨</span> <span>AI로 저자 - 책제목 추출하기</span>
+          </button>
+
+          <!-- 상태 안내 메시지 (로딩 / 정상 / 빈 결과 / 오류) -->
+          <div id="bookOcrStatus" class="book-ocr-status" role="status" aria-live="polite">
+            💡 책 사진을 선택하면 용량을 자동 압축한 뒤 표지의 <strong>저자 - 책제목</strong>을 읽어 우측 목록에 추가합니다.
+          </div>
+        </div>
+
+        <!-- 우측: 추출 및 누적 정리된 저자 - 책제목 리스트 카드 -->
+        <div class="preview-panel-card">
+          <div class="preview-mode-switch">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="preview-fixed-tag">📚 정리된 도서 목록</span>
+              <span id="bookCountBadge" style="background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; font-size:0.74rem; font-weight:800; padding:2px 8px; border-radius:999px;">0권</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <button type="button" id="btnAddManualBook" class="btn-sample-tag" style="color:#6b21a8; border-color:#d8b4fe; background:#faf5ff; font-weight:700;">➕ 직접 추가</button>
+              <button type="button" id="btnClearBookList" class="btn-sample-tag" title="목록 전체 비우기">비우기</button>
+            </div>
+          </div>
+
+          <!-- 개별 수정 가능한 도서 항목 리스트 -->
+          <div id="bookItemsContainer" class="book-items-container">
+            <div id="bookEmptyGuide" class="book-empty-guide">
+              아직 추가된 책이 없습니다.<br>좌측에서 책 사진을 올려 추출하거나 <code>[➕ 직접 추가]</code>를 눌러 정리해 보세요.
+            </div>
+          </div>
+
+          <!-- 복사용 최종 텍스트 미리보기 -->
+          <div class="form-group" style="margin-top:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              <label for="bookFormattedOutput" style="margin:0; font-size:0.8rem; font-weight:700; color:#334155;">📋 복사용 최종 서식 (저자 - 책제목)</label>
+              <select id="bookFormatSelect" aria-label="도서 목록 서식 선택" style="padding:4px 8px; font-size:0.76rem; border:1px solid #cbd5e1; border-radius:5px; background:#ffffff; font-weight:600;">
+                <option value="plain">저자 - 책제목 (기본)</option>
+                <option value="numbered">1. 저자 - 책제목 (번호)</option>
+                <option value="bullet">• 저자 - 책제목 (글머리)</option>
+              </select>
+            </div>
+            <textarea id="bookFormattedOutput" rows="5" readonly placeholder="추출된 도서가 이곳에 '저자 - 책제목' 형식으로 정리됩니다." style="font-size:0.86rem; line-height:1.65; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; width:100%; resize:vertical;"></textarea>
+          </div>
+
+          <button type="button" id="btnCopyBookList" class="btn-book-copy">
+            <span>📋</span> <span>저자 - 책제목 전체 복사 (카톡·카페 후기용)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- 콘솔 푸터 바 -->
@@ -780,6 +868,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261129_05"></script>
+  <script src="app.js?v=20261129_06"></script>
 </body>
 </html>

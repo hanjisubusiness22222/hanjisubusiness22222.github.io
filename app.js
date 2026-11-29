@@ -1187,7 +1187,361 @@ ${htmlWithLinks}
   });
 
   // =========================================================================
-  // 10. Initial Load & Startup Execution
+  // 10. STEP 5: AI Book Cover Organizer (Open HASA Vision Proxy via Vercel)
+  // =========================================================================
+  const BOOK_OCR_API_URL = "https://mv-pproject.vercel.app/api/book-ocr";
+  const BOOK_STORAGE_KEY = "booklink_extracted_books_v1";
+
+  const bookUploadZone = document.getElementById("bookUploadZone");
+  const bookPhotoInput = document.getElementById("bookPhotoInput");
+  const bookUploadPrompt = document.getElementById("bookUploadPrompt");
+  const bookPreviewWrap = document.getElementById("bookPreviewWrap");
+  const bookPreviewImg = document.getElementById("bookPreviewImg");
+  const bookPreviewMeta = document.getElementById("bookPreviewMeta");
+  const btnResetBookPhoto = document.getElementById("btnResetBookPhoto");
+  const btnExtractBooks = document.getElementById("btnExtractBooks");
+  const bookOcrStatus = document.getElementById("bookOcrStatus");
+  const bookCountBadge = document.getElementById("bookCountBadge");
+  const bookItemsContainer = document.getElementById("bookItemsContainer");
+  const bookEmptyGuide = document.getElementById("bookEmptyGuide");
+  const bookFormatSelect = document.getElementById("bookFormatSelect");
+  const bookFormattedOutput = document.getElementById("bookFormattedOutput");
+  const btnAddManualBook = document.getElementById("btnAddManualBook");
+  const btnClearBookList = document.getElementById("btnClearBookList");
+  const btnCopyBookList = document.getElementById("btnCopyBookList");
+
+  let currentCompressedImageUrl = "";
+  let extractedBooks = [];
+  let nextBookItemId = 1;
+
+  try {
+    const saved = sessionStorage.getItem(BOOK_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) {
+        extractedBooks = parsed.map((b) => ({
+          id: nextBookItemId++,
+          author: String(b.author || "").trim(),
+          title: String(b.title || "").trim()
+        })).filter((b) => b.author || b.title);
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  function saveExtractedBooks() {
+    try {
+      sessionStorage.setItem(
+        BOOK_STORAGE_KEY,
+        JSON.stringify(extractedBooks.map((b) => ({ author: b.author, title: b.title })))
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function setBookStatus(type, htmlMsg) {
+    if (!bookOcrStatus) return;
+    bookOcrStatus.className = "book-ocr-status" + (type ? " " + type : "");
+    bookOcrStatus.innerHTML = htmlMsg;
+  }
+
+  function updateFormattedBookText() {
+    if (!bookFormattedOutput) return;
+    const fmt = bookFormatSelect ? bookFormatSelect.value : "plain";
+    const valid = extractedBooks.filter((b) => b.author.trim() || b.title.trim());
+    if (bookCountBadge) {
+      bookCountBadge.textContent = `${valid.length}권`;
+    }
+    if (valid.length === 0) {
+      bookFormattedOutput.value = "";
+      return;
+    }
+    bookFormattedOutput.value = valid.map((b, idx) => {
+      const author = b.author.trim() || "저자 미상";
+      const title = b.title.trim() || "제목 미입력";
+      const core = `${author} - ${title}`;
+      if (fmt === "numbered") return `${idx + 1}. ${core}`;
+      if (fmt === "bullet") return `• ${core}`;
+      return core;
+    }).join("\n");
+  }
+
+  function renderExtractedBookList() {
+    if (!bookItemsContainer) return;
+    Array.from(bookItemsContainer.querySelectorAll(".book-item-row")).forEach((el) => el.remove());
+
+    if (extractedBooks.length === 0) {
+      if (bookEmptyGuide) bookEmptyGuide.style.display = "block";
+      updateFormattedBookText();
+      return;
+    }
+
+    if (bookEmptyGuide) bookEmptyGuide.style.display = "none";
+
+    extractedBooks.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "book-item-row";
+
+      const numBadge = document.createElement("span");
+      numBadge.className = "book-item-num";
+      numBadge.textContent = `${idx + 1}`;
+
+      const authorInput = document.createElement("input");
+      authorInput.type = "text";
+      authorInput.className = "book-author-input";
+      authorInput.placeholder = "저자명";
+      authorInput.setAttribute("aria-label", `${idx + 1}번 도서 저자명`);
+      authorInput.value = item.author;
+      authorInput.addEventListener("input", () => {
+        item.author = authorInput.value;
+        saveExtractedBooks();
+        updateFormattedBookText();
+      });
+
+      const dashSpan = document.createElement("span");
+      dashSpan.style.cssText = "color:#94a3b8; font-weight:700;";
+      dashSpan.textContent = "-";
+
+      const titleInput = document.createElement("input");
+      titleInput.type = "text";
+      titleInput.className = "book-title-input";
+      titleInput.placeholder = "책제목";
+      titleInput.setAttribute("aria-label", `${idx + 1}번 도서 책제목`);
+      titleInput.value = item.title;
+      titleInput.addEventListener("input", () => {
+        item.title = titleInput.value;
+        saveExtractedBooks();
+        updateFormattedBookText();
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn-room-delete";
+      delBtn.title = "이 도서 삭제";
+      delBtn.innerHTML = "🗑️";
+      delBtn.addEventListener("click", () => {
+        extractedBooks = extractedBooks.filter((b) => b.id !== item.id);
+        saveExtractedBooks();
+        renderExtractedBookList();
+      });
+
+      row.appendChild(numBadge);
+      row.appendChild(authorInput);
+      row.appendChild(dashSpan);
+      row.appendChild(titleInput);
+      row.appendChild(delBtn);
+      bookItemsContainer.appendChild(row);
+    });
+
+    updateFormattedBookText();
+  }
+
+  // 브라우저 <canvas> 기반 자동 리사이즈 및 JPEG 경량 압축 (최대 1280px)
+  function compressBookImage(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
+        reject(new Error("지원되지 않는 파일 형식입니다. JPG, PNG, WEBP 사진만 올려주세요."));
+        return;
+      }
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        const maxSide = 1280;
+        let { width, height } = img;
+        if (width > maxSide || height > maxSide) {
+          if (width >= height) {
+            height = Math.round((height * maxSide) / width);
+            width = maxSide;
+          } else {
+            width = Math.round((width * maxSide) / height);
+            height = maxSide;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+        resolve({ dataUrl, width, height });
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error("이미지 파일을 읽을 수 없습니다. 다른 사진으로 시도해 주세요."));
+      };
+      img.src = objectUrl;
+    });
+  }
+
+  async function handleBookFileSelect(file) {
+    if (!file) return;
+    try {
+      setBookStatus("loading", "🔄 사진 용량을 최적화하고 있습니다...");
+      const { dataUrl, width, height } = await compressBookImage(file);
+      currentCompressedImageUrl = dataUrl;
+      const kbSize = Math.round((dataUrl.length * 3) / 4 / 1024);
+
+      if (bookPreviewImg) bookPreviewImg.src = dataUrl;
+      if (bookUploadPrompt) bookUploadPrompt.style.display = "none";
+      if (bookPreviewWrap) bookPreviewWrap.style.display = "flex";
+      if (btnResetBookPhoto) btnResetBookPhoto.style.display = "inline-block";
+      if (bookPreviewMeta) {
+        bookPreviewMeta.textContent = `${file.name} (${width}×${height} · 압축 ${kbSize}KB)`;
+      }
+      if (btnExtractBooks) btnExtractBooks.disabled = false;
+      setBookStatus("", "✔ 사진 준비 완료! 아래 <strong>[✨ AI로 저자 - 책제목 추출하기]</strong> 버튼을 눌러주세요.");
+    } catch (err) {
+      currentCompressedImageUrl = "";
+      if (btnExtractBooks) btnExtractBooks.disabled = true;
+      setBookStatus("error", `⚠️ ${escapeHtml(err.message || "사진 처리 중 오류가 발생했습니다.")}`);
+    }
+  }
+
+  if (bookPhotoInput) {
+    bookPhotoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handleBookFileSelect(file);
+    });
+  }
+
+  if (bookUploadZone) {
+    bookUploadZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      bookUploadZone.classList.add("drag-over");
+    });
+    bookUploadZone.addEventListener("dragleave", () => {
+      bookUploadZone.classList.remove("drag-over");
+    });
+    bookUploadZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      bookUploadZone.classList.remove("drag-over");
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleBookFileSelect(file);
+    });
+  }
+
+  if (btnResetBookPhoto) {
+    btnResetBookPhoto.addEventListener("click", () => {
+      currentCompressedImageUrl = "";
+      if (bookPhotoInput) bookPhotoInput.value = "";
+      if (bookPreviewImg) bookPreviewImg.src = "";
+      if (bookPreviewWrap) bookPreviewWrap.style.display = "none";
+      if (bookUploadPrompt) bookUploadPrompt.style.display = "flex";
+      btnResetBookPhoto.style.display = "none";
+      if (btnExtractBooks) btnExtractBooks.disabled = true;
+      setBookStatus("", "💡 새로운 책 사진을 선택해 이어서 도서 목록을 추가할 수 있습니다.");
+    });
+  }
+
+  if (btnExtractBooks) {
+    btnExtractBooks.addEventListener("click", async () => {
+      if (!currentCompressedImageUrl) return;
+      btnExtractBooks.disabled = true;
+      const origHtml = btnExtractBooks.innerHTML;
+      btnExtractBooks.innerHTML = "<span>⏳</span> <span>책 표지 분석 중...</span>";
+      setBookStatus("loading", "🔄 비전 AI가 사진 속 책의 <strong>저자 - 책제목</strong>을 읽고 있습니다... (약 3~8초 소요)");
+
+      try {
+        const res = await fetch(BOOK_OCR_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ imageDataUrl: currentCompressedImageUrl })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || data.status !== "success") {
+          throw new Error(data.message || `서버 응답 오류 (HTTP ${res.status})`);
+        }
+
+        const books = Array.isArray(data.books) ? data.books : [];
+        if (books.length === 0) {
+          setBookStatus(
+            "warn",
+            "ℹ️ 사진에서 책 제목을 찾지 못했습니다. 표지 글씨가 정면으로 잘 보이도록 다시 찍거나 우측 <code>[➕ 직접 추가]</code>로 입력해 주세요."
+          );
+        } else {
+          let addedCount = 0;
+          books.forEach((b) => {
+            const author = String(b.author || "저자 미상").trim();
+            const title = String(b.title || "").trim();
+            if (!title) return;
+            const isDup = extractedBooks.some(
+              (ex) => ex.title.trim().toLowerCase() === title.toLowerCase()
+            );
+            if (!isDup) {
+              extractedBooks.push({ id: nextBookItemId++, author, title });
+              addedCount++;
+            }
+          });
+          saveExtractedBooks();
+          renderExtractedBookList();
+
+          if (addedCount > 0) {
+            setBookStatus(
+              "success",
+              `✅ <strong>${addedCount}권</strong>의 도서를 추출해 우측 목록에 추가했습니다! 다른 사진이 더 있으면 상단 <code>[다른 사진 선택]</code>으로 이어서 올리세요.`
+            );
+          } else {
+            setBookStatus("warn", "ℹ️ 인식된 책이 이미 우측 목록에 포함되어 있어 중복 추가하지 않았습니다.");
+          }
+        }
+      } catch (err) {
+        setBookStatus(
+          "error",
+          `⚠️ 도서 인식에 실패했습니다: ${escapeHtml(err.message || "네트워크 오류")} — 잠시 후 다시 시도하거나 우측에서 직접 입력해 주세요.`
+        );
+      } finally {
+        btnExtractBooks.disabled = !currentCompressedImageUrl;
+        btnExtractBooks.innerHTML = origHtml;
+      }
+    });
+  }
+
+  if (bookFormatSelect) {
+    bookFormatSelect.addEventListener("change", updateFormattedBookText);
+  }
+
+  if (btnAddManualBook) {
+    btnAddManualBook.addEventListener("click", () => {
+      extractedBooks.push({ id: nextBookItemId++, author: "", title: "" });
+      saveExtractedBooks();
+      renderExtractedBookList();
+    });
+  }
+
+  if (btnClearBookList) {
+    btnClearBookList.addEventListener("click", () => {
+      if (extractedBooks.length === 0) return;
+      extractedBooks = [];
+      saveExtractedBooks();
+      renderExtractedBookList();
+      setBookStatus("", "🗑️ 정리된 도서 목록을 비웠습니다.");
+    });
+  }
+
+  if (btnCopyBookList) {
+    btnCopyBookList.addEventListener("click", () => {
+      const text = bookFormattedOutput ? bookFormattedOutput.value.trim() : "";
+      if (!text) {
+        alert("⚠️ 복사할 도서 목록이 없습니다. 책 사진을 올려 추출하거나 도서를 먼저 추가해 주세요.");
+        return;
+      }
+      copyTextToClipboard(
+        text,
+        `📋 총 ${extractedBooks.length}권의 [저자 - 책제목] 목록이 클립보드에 복사되었습니다!\n카카오톡이나 네이버 카페 모임 후기에 바로 붙여넣기(Ctrl+V)하세요.`
+      );
+    });
+  }
+
+  renderExtractedBookList();
+
+  // =========================================================================
+  // 11. Initial Load & Startup Execution
   // =========================================================================
   setWeekOffset(0); // 현재 시점 기준 이번 주 토·일 계산 및 자유 도서 공지 적용
 });
