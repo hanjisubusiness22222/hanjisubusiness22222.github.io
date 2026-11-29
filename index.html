@@ -543,14 +543,12 @@
           </div>
 
           <div class="member-search-controls" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1; justify-content:flex-end; min-width:220px;">
-            <select id="memberDivisionFilter" aria-label="회원 상태 및 반 필터" style="padding:8px 10px; font-size:0.84rem; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; color:#0f172a; font-weight:600;">
+            <select id="memberDivisionFilter" aria-label="회원 상태 필터" style="padding:8px 10px; font-size:0.84rem; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; color:#0f172a; font-weight:600;">
               <option value="all">전체 회원</option>
               <option value="active">활동 회원만</option>
-              <option value="토요반">토요반</option>
-              <option value="일요반">일요반</option>
               <option value="withdrawn">탈퇴·환불</option>
             </select>
-            <input type="search" id="memberSearchInput" placeholder="회원명, 소속 반, 가입일 검색..." aria-label="회원 명단 검색" style="padding:8px 12px; font-size:0.84rem; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; min-width:180px; flex:1; max-width:280px;">
+            <input type="search" id="memberSearchInput" placeholder="회원명, 상태, 가입일 검색..." aria-label="회원 명단 검색" style="padding:8px 12px; font-size:0.84rem; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; min-width:180px; flex:1; max-width:280px;">
           </div>
         </div>
 
@@ -561,7 +559,6 @@
               <tr style="background:#f8fafc; color:#475569; border-bottom:1px solid #e2e8f0; font-size:0.8rem;">
                 <th style="padding:10px 16px;">회원번호</th>
                 <th style="padding:10px 12px;">회원명</th>
-                <th style="padding:10px 12px;">소속 반</th>
                 <th style="padding:10px 12px;">납부 회비</th>
                 <th style="padding:10px 12px;">활동 상태</th>
                 <th style="padding:10px 16px; text-align:right;">가입(입금)일</th>
@@ -779,6 +776,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261129_04"></script>
+  <script src="app.js?v=20261129_05"></script>
 </body>
 </html>

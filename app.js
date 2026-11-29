@@ -79,7 +79,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return {
         id: `M-${String(idx + 1).padStart(3, "0")}`,
         name: maskedName,
-        division: String(item.division || "주말 정기반").trim() || "주말 정기반",
         fee: cleanFee,
         status: isWithdrawn ? "탈퇴·환불" : "활동 회원",
         joinedAt: String(item.date || "-")
@@ -104,13 +103,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const matchDiv =
         divFilter === "all" ||
         (divFilter === "active" && m.status === "활동 회원") ||
-        (divFilter === "withdrawn" && m.status === "탈퇴·환불") ||
-        (divFilter === "토요반" && m.division.includes("토요")) ||
-        (divFilter === "일요반" && m.division.includes("일요"));
+        (divFilter === "withdrawn" && m.status === "탈퇴·환불");
       const matchKw =
         !keyword ||
         m.name.toLowerCase().includes(keyword) ||
-        m.division.toLowerCase().includes(keyword) ||
         m.status.toLowerCase().includes(keyword) ||
         m.joinedAt.toLowerCase().includes(keyword) ||
         m.id.toLowerCase().includes(keyword);
@@ -134,7 +130,6 @@ document.addEventListener("DOMContentLoaded", () => {
         <tr style="border-bottom:1px solid #f1f5f9;">
           <td style="padding:11px 16px; color:#64748b; font-family:monospace; font-size:0.8rem;">${escapeHtml(m.id)}</td>
           <td style="padding:11px 12px; font-weight:700; color:#0f172a;">${escapeHtml(m.name)}</td>
-          <td style="padding:11px 12px; color:#334155;">${escapeHtml(m.division)}</td>
           <td style="padding:11px 12px; color:#059669; font-weight:700;">${escapeHtml(m.fee)}</td>
           <td style="padding:11px 12px;">
             <span style="${badgeStyle} font-size:0.74rem; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap;">${escapeHtml(m.status)}</span>
@@ -159,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <span style="${badgeStyle} font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:999px;">${escapeHtml(m.status)}</span>
             </div>
             <div style="font-size:0.8rem; color:#334155; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-              <span>📌 ${escapeHtml(m.division)} · 회비 ${escapeHtml(m.fee)}</span>
+              <span>💳 납부 회비 ${escapeHtml(m.fee)}</span>
               <span style="color:#94a3b8; font-size:0.75rem;">${escapeHtml(m.joinedAt)}</span>
             </div>
           </div>
