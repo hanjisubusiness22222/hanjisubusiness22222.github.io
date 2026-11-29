@@ -702,32 +702,32 @@
 
       <!-- 재정 비율 게이지 바 -->
       <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; margin-top:16px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:0.88rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:0.88rem;">
           <span style="font-weight:700; color:#1e293b;">⚖️ 예산 운용 밸런스</span>
-          <div style="display:flex; gap:16px; font-size:0.82rem;">
-            <span style="color:#0284c7; font-weight:600;">● 현재 잔고: ₩100,000 (62.5%)</span>
-            <span style="color:#dc2626; font-weight:600;">● 지출 총액: ₩60,000 (37.5%)</span>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.82rem;">
+            <span id="kpiGaugeBalanceLabel" style="color:#0284c7; font-weight:600;">● 현재 잔고: ₩205,000 (68.3%)</span>
+            <span id="kpiGaugeExpenseLabel" style="color:#dc2626; font-weight:600;">● 지출 총액: ₩95,000 (31.7%)</span>
           </div>
         </div>
         <div style="width:100%; height:12px; background:#fee2e2; border-radius:8px; overflow:hidden; display:flex;">
-          <div style="width:62.5%; background:linear-gradient(90deg, #38bdf8, #0284c7); height:100%;" title="잔고 비율: 62.5%"></div>
-          <div style="width:37.5%; background:linear-gradient(90deg, #f87171, #ef4444); height:100%;" title="지출 비율: 37.5%"></div>
+          <div style="width:68.3%; background:linear-gradient(90deg, #38bdf8, #0284c7); height:100%;" title="잔고 비율: 68.3%"></div>
+          <div style="width:31.7%; background:linear-gradient(90deg, #f87171, #ef4444); height:100%;" title="지출 비율: 31.7%"></div>
         </div>
       </div>
 
       <!-- 최근 입출금 내역 2열 그리드 요약 (모바일 1열 반응형) -->
       <div class="accounting-tables-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
-        <!-- 좌측: 최근 입금 내역 (등록인원 8명) -->
+        <!-- 좌측: 최근 입금 내역 -->
         <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #f1f5f9; margin-bottom:12px;">
             <strong style="color:#0f172a; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
-              <span style="color:#10b981;">📥</span> 입금 내역 (총 8건)
+              <span style="color:#10b981;">📥</span> <span id="incomeTableCountLabel">입금 내역 (총 15건)</span>
             </strong>
-            <span style="background:#ecfdf5; color:#059669; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:6px; border:1px solid #a7f3d0;">
-              합계 ₩160,000
+            <span id="incomeTableSumBadge" style="background:#ecfdf5; color:#059669; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:6px; border:1px solid #a7f3d0;">
+              합계 ₩300,000
             </span>
           </div>
-          <div style="max-height:220px; overflow-y:auto; padding-right:4px;">
+          <div style="max-height:240px; overflow-y:auto; padding-right:4px;">
             <table style="width:100%; font-size:0.85rem; border-collapse:collapse; text-align:left;">
               <thead>
                 <tr style="color:#64748b; border-bottom:1px solid #f1f5f9; font-size:0.78rem;">
@@ -737,30 +737,25 @@
                 </tr>
               </thead>
               <tbody id="accountingIncomeTbody">
-                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.01</td><td style="padding:8px; font-weight:600; color:#0f172a;">aaa</td><td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+₩20,000</td></tr>
-                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.02</td><td style="padding:8px; font-weight:600; color:#0f172a;">bbb</td><td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+₩20,000</td></tr>
-                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.03</td><td style="padding:8px; font-weight:600; color:#0f172a;">ccc</td><td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+₩20,000</td></tr>
-                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.04</td><td style="padding:8px; font-weight:600; color:#0f172a;">ddd</td><td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+₩20,000</td></tr>
-                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.05</td><td style="padding:8px; font-weight:600; color:#0f172a;">eee</td><td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+₩20,000</td></tr>
-                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.06</td><td style="padding:8px; font-weight:600; color:#0f172a;">fff</td><td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+₩20,000</td></tr>
-                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.07</td><td style="padding:8px; font-weight:600; color:#0f172a;">ggg</td><td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+₩20,000</td></tr>
-                <tr><td style="padding:8px; color:#475569;">2026.10.08</td><td style="padding:8px; font-weight:600; color:#0f172a;">hhh</td><td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+₩20,000</td></tr>
+                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.03</td><td style="padding:8px; font-weight:600; color:#0f172a;">김*늘</td><td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+₩20,000</td></tr>
+                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.04</td><td style="padding:8px; font-weight:600; color:#0f172a;">이*호</td><td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+₩20,000</td></tr>
+                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.05</td><td style="padding:8px; font-weight:600; color:#0f172a;">박*윤</td><td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+₩20,000</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- 우측: 최근 출금 내역 (3건) -->
+        <!-- 우측: 최근 출금 내역 -->
         <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #f1f5f9; margin-bottom:12px;">
             <strong style="color:#0f172a; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
-              <span style="color:#ef4444;">📤</span> 출금/환불 내역 (총 3건)
+              <span style="color:#ef4444;">📤</span> <span id="expenseTableCountLabel">출금/환불 내역 (총 5건)</span>
             </strong>
-            <span style="background:#fef2f2; color:#dc2626; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:6px; border:1px solid #fecaca;">
-              총계 -₩60,000
+            <span id="expenseTableSumBadge" style="background:#fef2f2; color:#dc2626; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:6px; border:1px solid #fecaca;">
+              총계 -₩95,000
             </span>
           </div>
-          <div style="max-height:220px; overflow-y:auto; padding-right:4px;">
+          <div style="max-height:240px; overflow-y:auto; padding-right:4px;">
             <table style="width:100%; font-size:0.85rem; border-collapse:collapse; text-align:left;">
               <thead>
                 <tr style="color:#64748b; border-bottom:1px solid #f1f5f9; font-size:0.78rem;">
@@ -770,9 +765,9 @@
                 </tr>
               </thead>
               <tbody id="accountingExpenseTbody">
-                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.02</td><td style="padding:8px; font-weight:600; color:#0f172a;">xxx</td><td style="padding:8px; text-align:right; font-weight:700; color:#dc2626;">-₩20,000</td></tr>
-                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.03</td><td style="padding:8px; font-weight:600; color:#0f172a;">yyy</td><td style="padding:8px; text-align:right; font-weight:700; color:#dc2626;">-₩20,000</td></tr>
-                <tr><td style="padding:8px; color:#475569;">2026.10.04</td><td style="padding:8px; font-weight:600; color:#0f172a;">zzz</td><td style="padding:8px; text-align:right; font-weight:700; color:#dc2626;">-₩20,000</td></tr>
+                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.11</td><td style="padding:8px; font-weight:600; color:#0f172a;">강남 스터디룸 대관</td><td style="padding:8px; text-align:right; font-weight:700; color:#dc2626;">-₩25,000</td></tr>
+                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.18</td><td style="padding:8px; font-weight:600; color:#0f172a;">박*윤 (일정취소 환불)</td><td style="padding:8px; text-align:right; font-weight:700; color:#dc2626;">-₩20,000</td></tr>
+                <tr><td style="padding:8px; color:#475569;">2026.10.25</td><td style="padding:8px; font-weight:600; color:#0f172a;">종각 모임 다과·음료</td><td style="padding:8px; text-align:right; font-weight:700; color:#dc2626;">-₩18,000</td></tr>
               </tbody>
             </table>
           </div>
@@ -789,13 +784,11 @@
       <strong>한지수 · 개인 홈페이지 &amp; BookLink 운영 콘솔</strong>
       <span>HUFS 2026-2 기술개발연구프로젝트</span>
     </div>
-    <div class="footer-right" style="flex-wrap:wrap; gap:12px;">
-      <a href="https://mv-pproject.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:#2563eb; font-weight:700; text-decoration:none;">🪐 최종 프로젝트 (플래닛 독서학교) ↗</a>
-      <a href="https://github.com/hanjisubusiness22222/MVPproject" target="_blank" rel="noopener noreferrer" style="color:#475569; font-weight:600; text-decoration:none;">🐙 최종 프로젝트 GitHub ↗</a>
+    <div class="footer-right">
       <span>© 2026 Han Jisu. All Rights Reserved.</span>
     </div>
   </footer>
 
-  <script src="app.js?v=20261129_01"></script>
+  <script src="app.js?v=20261129_02"></script>
 </body>
 </html>

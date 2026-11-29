@@ -920,17 +920,16 @@ ${htmlWithLinks}
         const jsonData = await res.json();
         if (jsonData && jsonData.summary) {
           renderAccountingFromJson(jsonData);
-          return;
         }
       }
     } catch (e) {
       console.log("정적 JSON 미발견 또는 로컬 환경, 실시간 API로 전환합니다.");
     }
+    // 정적 백업 로드 후에도 실시간 구글 시트 CSV를 조회해 최신 변경사항 즉시 반영
     fetchLiveAccountingData();
   }
 
-  function renderAccountingFromJson(data) {
-    const s = data.summary;
+  function updateAccountingSummaryUI(balanceVal, incomeVal, expenseVal, memberCount, expenseCount, incomeRowsCount) {
     const kpiBalance = document.getElementById("kpiCurrentBalance");
     const kpiIncome = document.getElementById("kpiTotalIncome");
     const kpiExpense = document.getElementById("kpiTotalExpense");
@@ -938,47 +937,95 @@ ${htmlWithLinks}
     const kpiExpenseRate = document.getElementById("kpiExpenseRate");
     const kpiIncomeCount = document.getElementById("kpiIncomeCount");
     const kpiExpenseCount = document.getElementById("kpiExpenseCount");
+    const kpiGaugeBalanceLabel = document.getElementById("kpiGaugeBalanceLabel");
+    const kpiGaugeExpenseLabel = document.getElementById("kpiGaugeExpenseLabel");
+    const incomeTableCountLabel = document.getElementById("incomeTableCountLabel");
+    const incomeTableSumBadge = document.getElementById("incomeTableSumBadge");
+    const expenseTableCountLabel = document.getElementById("expenseTableCountLabel");
+    const expenseTableSumBadge = document.getElementById("expenseTableSumBadge");
 
-    if (kpiBalance) kpiBalance.textContent = s.currentBalanceFormatted;
-    if (kpiIncome) kpiIncome.textContent = s.totalIncomeFormatted;
-    if (kpiExpense) kpiExpense.textContent = s.totalExpenseFormatted;
-    if (kpiBalanceRatio) kpiBalanceRatio.textContent = s.balanceRatio;
-    if (kpiExpenseRate) kpiExpenseRate.textContent = s.expenseRatio;
-    if (kpiIncomeCount) kpiIncomeCount.textContent = `총 ${s.registeredMembers}명 완납`;
-    if (kpiExpenseCount) kpiExpenseCount.textContent = `${s.expenseCount}건 지출`;
+    const balanceRate = incomeVal > 0 ? ((balanceVal / incomeVal) * 100).toFixed(1) : "0.0";
+    const expenseRate = incomeVal > 0 ? ((expenseVal / incomeVal) * 100).toFixed(1) : "0.0";
 
-    // 밸런스 게이지 바 업데이트
+    if (kpiBalance) kpiBalance.textContent = "₩" + balanceVal.toLocaleString();
+    if (kpiIncome) kpiIncome.textContent = "₩" + incomeVal.toLocaleString();
+    if (kpiExpense) kpiExpense.textContent = "-₩" + expenseVal.toLocaleString();
+    if (kpiBalanceRatio) kpiBalanceRatio.textContent = `${balanceRate}%`;
+    if (kpiExpenseRate) kpiExpenseRate.textContent = `${expenseRate}%`;
+    if (kpiIncomeCount) kpiIncomeCount.textContent = `총 ${memberCount}명 완납`;
+    if (kpiExpenseCount) kpiExpenseCount.textContent = `${expenseCount}건 지출`;
+
+    if (kpiGaugeBalanceLabel) {
+      kpiGaugeBalanceLabel.textContent = `● 현재 잔고: ₩${balanceVal.toLocaleString()} (${balanceRate}%)`;
+    }
+    if (kpiGaugeExpenseLabel) {
+      kpiGaugeExpenseLabel.textContent = `● 지출 총액: ₩${expenseVal.toLocaleString()} (${expenseRate}%)`;
+    }
+    if (incomeTableCountLabel) {
+      incomeTableCountLabel.textContent = `입금 내역 (총 ${incomeRowsCount}건)`;
+    }
+    if (incomeTableSumBadge) {
+      incomeTableSumBadge.textContent = `합계 ₩${incomeVal.toLocaleString()}`;
+    }
+    if (expenseTableCountLabel) {
+      expenseTableCountLabel.textContent = `출금/환불 내역 (총 ${expenseCount}건)`;
+    }
+    if (expenseTableSumBadge) {
+      expenseTableSumBadge.textContent = `총계 -₩${expenseVal.toLocaleString()}`;
+    }
+
     const balanceGauge = document.querySelector("#section-accounting div[title*='잔고 비율']");
     const expenseGauge = document.querySelector("#section-accounting div[title*='지출 비율']");
     if (balanceGauge && expenseGauge) {
-      balanceGauge.style.width = s.balanceRatio;
-      balanceGauge.title = `잔고 비율: ${s.balanceRatio}`;
-      expenseGauge.style.width = s.expenseRatio;
-      expenseGauge.title = `지출 비율: ${s.expenseRatio}`;
+      balanceGauge.style.width = `${balanceRate}%`;
+      balanceGauge.title = `잔고 비율: ${balanceRate}%`;
+      expenseGauge.style.width = `${expenseRate}%`;
+      expenseGauge.title = `지출 비율: ${expenseRate}%`;
     }
+  }
+
+  function renderAccountingFromJson(data) {
+    const s = data.summary;
+    const incomeRows = Array.isArray(data.incomeList) ? data.incomeList : [];
+    const expenseRows = Array.isArray(data.expenseList) ? data.expenseList : [];
+
+    updateAccountingSummaryUI(
+      Number(s.currentBalance) || 0,
+      Number(s.totalIncome) || 0,
+      Number(s.totalExpense) || 0,
+      s.registeredMembers || incomeRows.length,
+      s.expenseCount || expenseRows.length,
+      incomeRows.length
+    );
 
     // 입금 테이블
     const incomeTbody = document.getElementById("accountingIncomeTbody");
-    if (incomeTbody && data.incomeList && data.incomeList.length > 0) {
-      incomeTbody.innerHTML = data.incomeList.map((item, idx) => `
-        <tr style="${idx < data.incomeList.length - 1 ? 'border-bottom:1px solid #f8fafc;' : ''}">
+    if (incomeTbody && incomeRows.length > 0) {
+      incomeTbody.innerHTML = incomeRows.map((item, idx) => {
+        const cleanAmt = String(item.amount || "").replace(/^\+/, "");
+        return `
+        <tr style="${idx < incomeRows.length - 1 ? 'border-bottom:1px solid #f8fafc;' : ''}">
           <td style="padding:8px; color:#475569;">${escapeHtml(item.date)}</td>
           <td style="padding:8px; font-weight:600; color:#0f172a;">${escapeHtml(item.name)}</td>
-          <td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+${escapeHtml(item.amount)}</td>
+          <td style="padding:8px; text-align:right; font-weight:700; color:#059669;">+${escapeHtml(cleanAmt)}</td>
         </tr>
-      `).join("");
+      `;
+      }).join("");
     }
 
     // 출금 테이블
     const expenseTbody = document.getElementById("accountingExpenseTbody");
-    if (expenseTbody && data.expenseList && data.expenseList.length > 0) {
-      expenseTbody.innerHTML = data.expenseList.map((item, idx) => `
-        <tr style="${idx < data.expenseList.length - 1 ? 'border-bottom:1px solid #f8fafc;' : ''}">
+    if (expenseTbody && expenseRows.length > 0) {
+      expenseTbody.innerHTML = expenseRows.map((item, idx) => {
+        const cleanAmt = String(item.amount || "").replace(/^-/, "");
+        return `
+        <tr style="${idx < expenseRows.length - 1 ? 'border-bottom:1px solid #f8fafc;' : ''}">
           <td style="padding:8px; color:#475569;">${escapeHtml(item.date)}</td>
           <td style="padding:8px; font-weight:600; color:#0f172a;">${escapeHtml(item.name)}</td>
-          <td style="padding:8px; text-align:right; font-weight:700; color:#dc2626;">${escapeHtml(item.amount)}</td>
+          <td style="padding:8px; text-align:right; font-weight:700; color:#dc2626;">-${escapeHtml(cleanAmt)}</td>
         </tr>
-      `).join("");
+      `;
+      }).join("");
     }
   }
 
@@ -1024,13 +1071,30 @@ ${htmlWithLinks}
       return result;
     }
 
-    // 이름 마스킹 유틸 (개인정보 보호)
-    function maskName(name) {
-      if (!name || name === "-") return "-";
-      const clean = name.trim();
+    // 이름/항목 마스킹 유틸 (실명은 가운데 글자 마스킹, 지출 항목명은 가독성 유지)
+    function maskName(raw) {
+      if (!raw || raw === "-") return "-";
+      const clean = raw.trim();
+      if (clean.includes("*")) return clean;
+      // "박서윤 (일정취소 환불)" 형태인 경우 괄호 앞 이름만 마스킹
+      const parenMatch = clean.match(/^([가-힣a-zA-Z]{2,5})(\s*\(.+\))$/);
+      if (parenMatch) {
+        return maskName(parenMatch[1]) + parenMatch[2];
+      }
+      // 공백이 포함된 일반 지출 내역(예: "강남 스터디룸 대관")은 항목명 그대로 표시
+      if (/\s/.test(clean) || clean.length >= 6) {
+        return clean;
+      }
       if (clean.length === 1) return clean;
       if (clean.length === 2) return clean[0] + "*";
       return clean[0] + "*".repeat(clean.length - 2) + clean[clean.length - 1];
+    }
+
+    // 숫자 파싱 유틸
+    function parseWon(str) {
+      if (!str) return 0;
+      const num = parseInt(String(str).replace(/[^0-9-]/g, ""), 10);
+      return isNaN(num) ? 0 : Math.abs(num);
     }
 
     lines.forEach((line) => {
@@ -1049,54 +1113,42 @@ ${htmlWithLinks}
 
       // 일자 행 파싱 (예: 2026.10.01)
       if (cols[0] && /^\d{4}\.\d{2}\.\d{2}$/.test(cols[0])) {
+        const amtNum = parseWon(cols[2]) || 20000;
         incomeList.push({
           date: cols[0],
           name: maskName(cols[1] || "-"),
-          amount: cols[2] || "₩20,000"
+          amountRaw: amtNum,
+          amount: "₩" + amtNum.toLocaleString()
         });
       }
       // 출금 행 (cols[6] 일자)
       if (cols[6] && /^\d{4}\.\d{2}\.\d{2}$/.test(cols[6])) {
+        const rawExp = cols[9] || cols[8] || "₩20,000";
+        const amtNum = parseWon(rawExp) || 20000;
         expenseList.push({
           date: cols[6],
           name: maskName(cols[7] || "-"),
-          amount: cols[9] || cols[8] || "₩20,000"
+          amountRaw: amtNum,
+          amount: "₩" + amtNum.toLocaleString()
         });
       }
     });
 
-    // 숫자 파싱 유틸
-    function parseWon(str) {
-      if (!str) return 0;
-      const num = parseInt(str.replace(/[^0-9-]/g, ""), 10);
-      return isNaN(num) ? 0 : Math.abs(num);
-    }
-
-    const incomeVal = parseWon(totalIncomeStr) || 160000;
-    const expenseVal = parseWon(totalExpenseStr) || 60000;
+    const summedIncome = incomeList.reduce((acc, cur) => acc + cur.amountRaw, 0);
+    const summedExpense = expenseList.reduce((acc, cur) => acc + cur.amountRaw, 0);
+    const incomeVal = summedIncome || parseWon(totalIncomeStr) || 300000;
+    const expenseVal = summedExpense || parseWon(totalExpenseStr) || 95000;
     const balanceVal = incomeVal - expenseVal;
+    const parsedMemberNum = parseInt(String(registeredCount).replace(/[^0-9]/g, ""), 10) || incomeList.length;
 
-    // DOM 업데이트
-    const kpiBalance = document.getElementById("kpiCurrentBalance");
-    const kpiIncome = document.getElementById("kpiTotalIncome");
-    const kpiExpense = document.getElementById("kpiTotalExpense");
-    const kpiBalanceRatio = document.getElementById("kpiBalanceRatio");
-    const kpiExpenseRate = document.getElementById("kpiExpenseRate");
-    const kpiIncomeCount = document.getElementById("kpiIncomeCount");
-    const kpiExpenseCount = document.getElementById("kpiExpenseCount");
-
-    if (kpiBalance) kpiBalance.textContent = "₩" + balanceVal.toLocaleString();
-    if (kpiIncome) kpiIncome.textContent = "₩" + incomeVal.toLocaleString();
-    if (kpiExpense) kpiExpense.textContent = "-₩" + expenseVal.toLocaleString();
-    if (kpiIncomeCount && registeredCount) kpiIncomeCount.textContent = `총 ${registeredCount} 완납`;
-    if (kpiExpenseCount && expenseList.length) kpiExpenseCount.textContent = `${expenseList.length}건 지출`;
-
-    if (incomeVal > 0) {
-      const balanceRate = ((balanceVal / incomeVal) * 100).toFixed(1);
-      const expenseRate = ((expenseVal / incomeVal) * 100).toFixed(1);
-      if (kpiBalanceRatio) kpiBalanceRatio.textContent = `${balanceRate}%`;
-      if (kpiExpenseRate) kpiExpenseRate.textContent = `${expenseRate}%`;
-    }
+    updateAccountingSummaryUI(
+      balanceVal,
+      incomeVal,
+      expenseVal,
+      parsedMemberNum,
+      expenseList.length,
+      incomeList.length
+    );
 
     // 입금 테이블 렌더
     const incomeTbody = document.getElementById("accountingIncomeTbody");

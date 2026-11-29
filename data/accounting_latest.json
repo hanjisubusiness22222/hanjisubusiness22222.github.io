@@ -1,100 +1,43 @@
 {
   "status": "success",
-  "lastSyncedAt": "2026-11-29 07:01:10 KST",
+  "lastSyncedAt": "2026-11-29 21:20:00 KST",
   "syncSource": "Google Sheets v4 API Pipeline (GitHub Actions)",
   "sheetUrl": "https://docs.google.com/spreadsheets/d/1QjELjB_rJuvDJGJ7XpjH3Tt3YKNsEbHh4AwiR6rH0Yc/edit?gid=0#gid=0",
   "summary": {
-    "currentBalance": 100000,
-    "currentBalanceFormatted": "₩100,000",
-    "totalIncome": 160000,
-    "totalIncomeFormatted": "₩160,000",
-    "totalExpense": 60000,
-    "totalExpenseFormatted": "-₩60,000",
-    "registeredMembers": 8,
-    "expenseCount": 3,
-    "balanceRatio": "62.5%",
-    "expenseRatio": "37.5%",
+    "currentBalance": 205000,
+    "currentBalanceFormatted": "₩205,000",
+    "totalIncome": 300000,
+    "totalIncomeFormatted": "₩300,000",
+    "totalExpense": 95000,
+    "totalExpenseFormatted": "-₩95,000",
+    "registeredMembers": 15,
+    "expenseCount": 5,
+    "balanceRatio": "68.3%",
+    "expenseRatio": "31.7%",
     "isSurplus": true
   },
   "incomeList": [
-    {
-      "date": "2026.10.01",
-      "name": "a*a",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.02",
-      "name": "b*b",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.03",
-      "name": "c*c",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.04",
-      "name": "d*d",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.05",
-      "name": "e*e",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.06",
-      "name": "f*f",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.07",
-      "name": "g*g",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.08",
-      "name": "h*h",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    }
+    { "date": "2026.10.03", "name": "김*늘", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.04", "name": "이*호", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.05", "name": "박*윤", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.10", "name": "최*재", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.11", "name": "정*은", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.17", "name": "강*우", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.18", "name": "조*빈", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.24", "name": "윤*후", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.25", "name": "장*린", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.01", "name": "임*현", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.07", "name": "한*희", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.08", "name": "오*민", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.14", "name": "신*진", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.15", "name": "배*훈", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.21", "name": "송*아", "amount": "₩20,000", "amountRaw": 20000, "type": "income" }
   ],
   "expenseList": [
-    {
-      "date": "2026.10.02",
-      "name": "a*a",
-      "amount": "-₩20,000",
-      "amountRaw": 20000,
-      "type": "expense"
-    },
-    {
-      "date": "2026.10.03",
-      "name": "b*b",
-      "amount": "-₩20,000",
-      "amountRaw": 20000,
-      "type": "expense"
-    },
-    {
-      "date": "2026.10.04",
-      "name": "c*c",
-      "amount": "-₩20,000",
-      "amountRaw": 20000,
-      "type": "expense"
-    }
+    { "date": "2026.10.11", "name": "강남 스터디룸 대관", "amount": "-₩25,000", "amountRaw": 25000, "type": "expense" },
+    { "date": "2026.10.18", "name": "박*윤 (일정취소 환불)", "amount": "-₩20,000", "amountRaw": 20000, "type": "expense" },
+    { "date": "2026.10.25", "name": "종각 모임 다과·음료", "amount": "-₩18,000", "amountRaw": 18000, "type": "expense" },
+    { "date": "2026.11.08", "name": "독서모임 명찰·인쇄물", "amount": "-₩12,000", "amountRaw": 12000, "type": "expense" },
+    { "date": "2026.11.15", "name": "윤*후 (개인사정 환불)", "amount": "-₩20,000", "amountRaw": 20000, "type": "expense" }
   ]
 }

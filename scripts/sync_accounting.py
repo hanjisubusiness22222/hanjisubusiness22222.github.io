@@ -33,10 +33,17 @@ os.makedirs(BACKUP_DIR, exist_ok=True)
 
 
 def mask_name(name: str) -> str:
-    """개인정보 보호를 위한 이름 마스킹"""
+    """개인정보 보호를 위한 이름 마스킹 (지출 항목명은 원문 유지)"""
     if not name or name.strip() in ("-", ""):
         return "-"
     clean = name.strip()
+    if "*" in clean:
+        return clean
+    paren_match = re.match(r"^([가-힣a-zA-Z]{2,5})(\s*\(.+\))$", clean)
+    if paren_match:
+        return mask_name(paren_match.group(1)) + paren_match.group(2)
+    if re.search(r"\s", clean) or len(clean) >= 6:
+        return clean
     if len(clean) == 1:
         return clean
     if len(clean) == 2:
