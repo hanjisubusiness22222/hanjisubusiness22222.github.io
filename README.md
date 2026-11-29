@@ -17,8 +17,10 @@
 
 ## 2. 주소
 
-* 🌐 **배포 웹사이트 URL**: **[https://hanjisubusiness22222.github.io/](https://hanjisubusiness22222.github.io/)**
-* 🐙 **GitHub 원격 저장소**: **[https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io](https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io)**
+* 🌐 **배포 웹사이트 URL (개인 홈페이지)**: **[https://hanjisubusiness22222.github.io/](https://hanjisubusiness22222.github.io/)**
+* 🐙 **GitHub 원격 저장소 (개인 홈페이지)**: **[https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io](https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io)**
+* 🪐 **기말 최종 프로젝트 공개 URL**: **[https://mv-pproject.vercel.app/](https://mv-pproject.vercel.app/)**
+* 📂 **기말 최종 프로젝트 GitHub 저장소**: **[https://github.com/hanjisubusiness22222/MVPproject](https://github.com/hanjisubusiness22222/MVPproject)**
 * 📑 **연동 공식 구글 스프레드시트 (회계 장부 & 회원 목록)**: [구글 스프레드시트 바로가기](https://docs.google.com/spreadsheets/d/1QjELjB_rJuvDJGJ7XpjH3Tt3YKNsEbHh4AwiR6rH0Yc/edit?gid=0#gid=0)
 
 ---
@@ -26,7 +28,7 @@
 ## 3. 실행 및 수정 방법
 
 ### 1) 실행 방법 
-- **자기소개 · 관심 분야 · 포트폴리오**: 페이지에 접속하면 최상단 본문에서 바로 자기소개, 주요 관심 분야 3가지, 프로젝트 포트폴리오(`운영 중` 및 `준비 중` 구분), 제작 회고를 확인할 수 있습니다.
+- **자기소개 · 관심 분야 · 포트폴리오 · 학기 회고**: 페이지에 접속하면 최상단 본문에서 바로 자기소개, 주요 관심 분야 3가지, 프로젝트 포트폴리오(기말 최종 프로젝트 `플래닛 독서학교` 링크 및 현재 `BookLink` 콘솔), 학기 회고를 확인할 수 있습니다.
 - **카카오톡 공지 기능**: 주말 자동 계산 버튼(`이번 주말`, `다음 주말`)으로 토·일 날짜를 자동 계산하며, 회원 명단 및 회비 장부 확인 링크가 함께 반영됩니다. 발송 대상 단톡방 채널을 추가(`➕`)·삭제(`🗑️`)하고 채널별 공지 전문을 클립보드에 복사해 바로 전송할 수 있습니다.
 - **네이버 카페 공지 기능**: 토요모임(강남)과 일요모임(종각) 탭을 전환하면 회차·장소·본문 지역명이 함께 바뀌며, 스마트에디터 서식 그대로 본문을 복사하고 카페 글쓰기 창을 열 수 있습니다.
 - **독서모임 회원 명단**: 회계 장부 Google Sheets의 입금·환불 목록과 단일 원본으로 연동되어, 시크릿 창에서도 로그인 없이 현재 활동 회원과 탈퇴·환불 현황(이름 마스킹 적용)을 검색·필터링할 수 있습니다.
