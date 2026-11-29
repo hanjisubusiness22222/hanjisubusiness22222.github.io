@@ -3045,5 +3045,554 @@ select:focus-visible,
   }
 }
 
+/* ==========================================================================
+   개인 홈페이지 본문 (자기소개 · 관심분야 · 최종프로젝트 링크 · 학기회고)
+   ========================================================================== */
+.btn-header-final {
+  background: #1d4ed8 !important;
+  border: 1px solid #1e40af !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.btn-header-final:hover {
+  background: #1e40af !important;
+}
+
+.personal-home-section {
+  width: 100%;
+  min-width: 0;
+}
+
+.personal-hero-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.personal-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.personal-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.personal-name-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.personal-name-title span {
+  color: #2563eb;
+}
+
+.personal-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-personal-primary,
+.btn-personal-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-personal-primary {
+  background: #2563eb;
+  color: #ffffff;
+  border: 1px solid #1d4ed8;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.btn-personal-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-personal-outline {
+  background: #f8fafc;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-personal-outline:hover {
+  background: #f1f5f9;
+}
+
+.personal-bio-text {
+  font-size: 0.94rem;
+  color: #334155;
+  line-height: 1.75;
+  background: #f8fafc;
+  border-left: 4px solid #2563eb;
+  padding: 14px 18px;
+  border-radius: 0 10px 10px 0;
+}
+
+.personal-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.personal-subheading {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.personal-interest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.personal-interest-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.interest-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #2563eb;
+  letter-spacing: 0.4px;
+}
+
+.personal-interest-item h3 {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.personal-interest-item p {
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.personal-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.personal-project-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.personal-project-card.featured-final-card {
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+  border: 2px solid #2563eb;
+}
+
+.project-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.project-badge-final {
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.project-badge-current {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.project-tech-stack {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.personal-project-card h3 {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.personal-project-card p {
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.65;
+}
+
+.project-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.btn-project-live,
+.btn-project-scroll,
+.btn-project-repo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.btn-project-live {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-project-live:hover {
+  background: #1d4ed8;
+}
+
+.btn-project-scroll {
+  background: #059669;
+  color: #ffffff;
+}
+
+.btn-project-scroll:hover {
+  background: #047857;
+}
+
+.btn-project-repo {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-project-repo:hover {
+  background: #e2e8f0;
+}
+
+.retrospective-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.retrospective-box p {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.75;
+}
+
+/* 단톡방 채널 관리 로우 & 회원 모바일 카드 */
+.kakao-room-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  flex-wrap: wrap;
+}
+
+.kakao-room-row .room-name-input {
+  width: 155px;
+  min-width: 120px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+
+.kakao-room-row .room-url-input {
+  flex: 1;
+  min-width: 170px;
+  font-size: 0.82rem;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.kakao-room-row .room-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.btn-room-copy {
+  padding: 7px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid #fde047;
+  background: #fee500;
+  color: #1e1b4b;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.btn-room-delete {
+  padding: 7px 9px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid #fca5a5;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.member-mobile-cards {
+  display: none;
+  padding: 12px 14px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.member-mobile-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+/* ==========================================================================
+   그리드/플렉스 공통 가로 넘침 방지 & 스마트폰(375px) 완벽 대응
+   ========================================================================== */
+.console-main,
+.console-section,
+.broadcast-main-grid,
+.broadcast-main-grid > *,
+.editor-panel-card,
+.preview-panel-card,
+.weekend-master-bar,
+.sheet-real-container,
+.personal-hero-card,
+.accounting-kpi-grid > *,
+.accounting-tables-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+input,
+textarea,
+select {
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .personal-interest-grid,
+  .personal-project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .member-table-wrap {
+    display: none !important;
+  }
+  .member-mobile-cards {
+    display: flex !important;
+  }
+  .member-search-controls {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .member-search-controls select,
+  .member-search-controls input {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .console-header {
+    padding: 10px 12px !important;
+  }
+  .header-left {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .logo-brand {
+    font-size: 1.05rem !important;
+  }
+  .header-status-pills .status-pill {
+    font-size: 0.68rem !important;
+    padding: 3px 8px !important;
+  }
+  .header-right {
+    justify-content: stretch !important;
+  }
+  .header-right .btn-header-action {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .console-main {
+    padding: 12px !important;
+    gap: 20px !important;
+  }
+  .personal-hero-card {
+    padding: 16px !important;
+    gap: 18px !important;
+  }
+  .personal-name-title {
+    font-size: 1.25rem !important;
+  }
+  .personal-quick-links,
+  .project-card-actions {
+    width: 100%;
+  }
+  .btn-personal-primary,
+  .btn-personal-outline,
+  .btn-project-live,
+  .btn-project-scroll,
+  .btn-project-repo {
+    width: 100%;
+  }
+  .section-title-bar {
+    padding: 14px 16px !important;
+  }
+  .section-title-bar h2 {
+    font-size: 1.1rem !important;
+  }
+  .weekend-master-bar {
+    padding: 16px 14px !important;
+  }
+  .master-bar-controls {
+    padding: 12px !important;
+  }
+  .master-inputs-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .master-field,
+  .master-session-field {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #masterDateRange {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .master-empty-label {
+    display: none !important;
+  }
+  .btn-apply-all {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  .editor-panel-card,
+  .preview-panel-card {
+    padding: 14px !important;
+  }
+  .editor-head-actions {
+    flex-wrap: wrap !important;
+    width: 100%;
+  }
+  .kakao-room-row .room-name-input,
+  .kakao-room-row .room-url-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+  }
+  .kakao-room-row .room-row-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .naver-action-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .kakaotalk-phone-mockup {
+    border-width: 4px !important;
+    border-radius: 18px !important;
+  }
+  .kt-messages-area {
+    padding: 10px !important;
+  }
+  .kt-msg-content-box {
+    max-width: calc(100% - 44px) !important;
+  }
+  .preview-footer-meta {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  #section-accounting > div > div {
+    flex-wrap: wrap !important;
+  }
+}
+
+
 
 

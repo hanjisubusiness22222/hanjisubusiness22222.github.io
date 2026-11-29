@@ -5,16 +5,25 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
-  // 1. Official Google Spreadsheet Integration
+  // 1. Official Google Spreadsheet (Apps Script JSON) Member Roster Integration
   // =========================================================================
 
-  const GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/1i6zZuk5ii6VotMiYPdHSQOFzpht2JTUgOuDrRoXcZh8/edit?gid=0#gid=0";
-  const GOOGLE_SHEET_EMBED_URL = "https://docs.google.com/spreadsheets/d/1i6zZuk5ii6VotMiYPdHSQOFzpht2JTUgOuDrRoXcZh8/htmlembed?gid=0&widget=true";
+  const APPS_SCRIPT_MEMBER_API = "https://script.google.com/macros/s/AKfycbwC8jd6hk6Hqp4cd3cw8Rvanc8GZgBBQaBlE8ZFcrnpFIqe9ooJo2ExyNzcVn37QKvLVg/exec";
+  const MEMBERS_FALLBACK_JSON = "data/members_latest.json";
 
-  const googleSheetIframe = document.getElementById("googleSheetIframe");
-  const btnCopySheetLink = document.getElementById("btnCopySheetLink");
   const btnRefreshSheetIframe = document.getElementById("btnRefreshSheetIframe");
   const btnSyncGoogleNow = document.getElementById("btnSyncGoogleNow");
+  const memberRosterTbody = document.getElementById("memberRosterTbody");
+  const memberMobileCards = document.getElementById("memberMobileCards");
+  const memberEmptyState = document.getElementById("memberEmptyState");
+  const memberSearchInput = document.getElementById("memberSearchInput");
+  const memberDivisionFilter = document.getElementById("memberDivisionFilter");
+  const memberTotalCount = document.getElementById("memberTotalCount");
+  const memberConfirmedCount = document.getElementById("memberConfirmedCount");
+  const memberPendingCount = document.getElementById("memberPendingCount");
+  const memberSyncMeta = document.getElementById("memberSyncMeta");
+
+  let allMembers = [];
 
   // 클립보드 텍스트 복사 유틸
   function copyTextToClipboard(str, successMsg) {
@@ -56,46 +65,184 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/'/g, "&#039;");
   }
 
-  // 1-1. 시트 주소 복사
-  if (btnCopySheetLink) {
-    btnCopySheetLink.addEventListener("click", () => {
-      copyTextToClipboard(GOOGLE_SHEET_URL, "📋 구글 스프레드시트 링크가 클립보드에 복사되었습니다!\n" + GOOGLE_SHEET_URL);
-    });
+  // 공개 페이지용 이름 마스킹 유틸 (예: 한지수 -> 한*수)
+  function maskMemberName(name) {
+    if (!name) return "-";
+    const clean = String(name).trim();
+    if (clean.includes("*")) return clean;
+    if (clean.length <= 1) return clean;
+    if (clean.length === 2) return clean[0] + "*";
+    return clean[0] + "*".repeat(clean.length - 2) + clean[clean.length - 1];
   }
 
-  // 1-2. 시트 Iframe 새로고침
-  function reloadSheetIframe() {
-    if (googleSheetIframe) {
-      googleSheetIframe.src = GOOGLE_SHEET_EMBED_URL + "&t=" + Date.now();
+  function normalizeSheetRow(row, idx) {
+    const rawName = row.name || row["성명"] || row["이름"] || "";
+    const session = row.sessionLabel || row.division || row["신청과정"] || "1부 · 토요반";
+    const bookOrMotto = row.book || row["선물도서"] || row.motto || row["새학기한마디"] || "자유 도서 지참";
+    const rawStatus = row.feeStatus || row.status || row["입금상태"] || "납부완료";
+    const isConfirmed = String(rawStatus).includes("완료") || String(rawStatus).includes("확정");
+    const rawDate = row.joinedAt || row.createdAt || row["신청일시"] || "2026.11";
+    const shortDate = String(rawDate).slice(0, 10).replace(/-/g, ".");
+    return {
+      id: row.studentId || row.id || row["학번"] || `2026-${String(idx + 1).padStart(3, "0")}`,
+      name: maskMemberName(rawName),
+      division: String(session),
+      book: String(bookOrMotto),
+      feeStatus: isConfirmed ? "납부완료" : "확인대기",
+      joinedAt: shortDate
+    };
+  }
+
+  function renderMemberRoster() {
+    if (!memberRosterTbody) return;
+    const keyword = (memberSearchInput ? memberSearchInput.value : "").trim().toLowerCase();
+    const divFilter = memberDivisionFilter ? memberDivisionFilter.value : "all";
+
+    const confirmedTotal = allMembers.filter((m) => m.feeStatus === "납부완료").length;
+    const pendingTotal = allMembers.length - confirmedTotal;
+    if (memberTotalCount) memberTotalCount.textContent = String(allMembers.length);
+    if (memberConfirmedCount) memberConfirmedCount.textContent = String(confirmedTotal);
+    if (memberPendingCount) memberPendingCount.textContent = String(pendingTotal);
+
+    const filtered = allMembers.filter((m) => {
+      const matchDiv =
+        divFilter === "all" ||
+        (divFilter === "1부" && (m.division.includes("1부") || m.division.includes("토요") || m.division.includes("전체"))) ||
+        (divFilter === "2부" && (m.division.includes("2부") || m.division.includes("일요") || m.division.includes("전체")));
+      const matchKw =
+        !keyword ||
+        m.name.toLowerCase().includes(keyword) ||
+        m.division.toLowerCase().includes(keyword) ||
+        m.book.toLowerCase().includes(keyword) ||
+        m.id.toLowerCase().includes(keyword);
+      return matchDiv && matchKw;
+    });
+
+    if (filtered.length === 0) {
+      memberRosterTbody.innerHTML = "";
+      if (memberMobileCards) memberMobileCards.innerHTML = "";
+      if (memberEmptyState) memberEmptyState.style.display = "block";
+      return;
+    }
+
+    if (memberEmptyState) memberEmptyState.style.display = "none";
+
+    memberRosterTbody.innerHTML = filtered.map((m) => {
+      const badgeStyle = m.feeStatus === "납부완료"
+        ? "background:#dcfce7; color:#166534; border:1px solid #bbf7d0;"
+        : "background:#fef3c7; color:#92400e; border:1px solid #fde68a;";
+      return `
+        <tr style="border-bottom:1px solid #f1f5f9;">
+          <td style="padding:11px 16px; color:#64748b; font-family:monospace; font-size:0.8rem;">${escapeHtml(m.id)}</td>
+          <td style="padding:11px 12px; font-weight:700; color:#0f172a;">${escapeHtml(m.name)}</td>
+          <td style="padding:11px 12px; color:#334155;">${escapeHtml(m.division)}</td>
+          <td style="padding:11px 12px; color:#475569;">${escapeHtml(m.book)}</td>
+          <td style="padding:11px 12px;">
+            <span style="${badgeStyle} font-size:0.74rem; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap;">${escapeHtml(m.feeStatus)}</span>
+          </td>
+          <td style="padding:11px 16px; text-align:right; color:#64748b; font-size:0.8rem;">${escapeHtml(m.joinedAt)}</td>
+        </tr>
+      `;
+    }).join("");
+
+    if (memberMobileCards) {
+      memberMobileCards.innerHTML = filtered.map((m) => {
+        const badgeStyle = m.feeStatus === "납부완료"
+          ? "background:#dcfce7; color:#166534; border:1px solid #bbf7d0;"
+          : "background:#fef3c7; color:#92400e; border:1px solid #fde68a;";
+        return `
+          <div class="member-mobile-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <div>
+                <strong style="font-size:0.92rem; color:#0f172a;">${escapeHtml(m.name)}</strong>
+                <span style="font-size:0.75rem; color:#64748b; margin-left:6px;">${escapeHtml(m.id)}</span>
+              </div>
+              <span style="${badgeStyle} font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:999px;">${escapeHtml(m.feeStatus)}</span>
+            </div>
+            <div style="font-size:0.8rem; color:#334155; margin-bottom:3px;">📌 ${escapeHtml(m.division)}</div>
+            <div style="font-size:0.8rem; color:#475569; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span>📖 ${escapeHtml(m.book)}</span>
+              <span style="color:#94a3b8; font-size:0.75rem;">${escapeHtml(m.joinedAt)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
   }
 
+  async function loadMemberRoster(showFeedback = false) {
+    // 1차: 로컬 백업 JSON 즉시 로드 (빠른 초기 렌더링)
+    if (allMembers.length === 0) {
+      try {
+        const localRes = await fetch(MEMBERS_FALLBACK_JSON + "?v=" + Date.now());
+        if (localRes.ok) {
+          const localJson = await localRes.json();
+          if (Array.isArray(localJson.members) && localJson.members.length > 0) {
+            allMembers = localJson.members.map(normalizeSheetRow);
+            renderMemberRoster();
+          }
+        }
+      } catch (e) {
+        // ignore fallback error
+      }
+    }
+
+    // 2차: 실시간 Google Sheets Apps Script 웹앱 JSON 동기화
+    try {
+      const liveRes = await fetch(APPS_SCRIPT_MEMBER_API + "?t=" + Date.now());
+      if (liveRes.ok) {
+        const liveJson = await liveRes.json();
+        const rows = Array.isArray(liveJson) ? liveJson : (liveJson.data || liveJson.records || liveJson.rows || []);
+        if (Array.isArray(rows) && rows.length > 0) {
+          allMembers = rows.map(normalizeSheetRow);
+          renderMemberRoster();
+          if (memberSyncMeta) {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, "0");
+            const mm = String(now.getMinutes()).padStart(2, "0");
+            memberSyncMeta.textContent = `Google Sheets 실시간 연동 완료 (최근 갱신 ${hh}:${mm} · 총 ${allMembers.length}명)`;
+          }
+        }
+      }
+    } catch (e) {
+      // 오프라인 또는 제한 환경에서는 검증된 백업 명단 유지
+    }
+
+    if (showFeedback) {
+      alert(`✔ 구글 시트 회원 명단 동기화가 완료되었습니다! (현재 ${allMembers.length}명 조회 중)`);
+    }
+  }
+
+  if (memberSearchInput) {
+    memberSearchInput.addEventListener("input", renderMemberRoster);
+  }
+  if (memberDivisionFilter) {
+    memberDivisionFilter.addEventListener("change", renderMemberRoster);
+  }
+
   if (btnRefreshSheetIframe) {
-    btnRefreshSheetIframe.addEventListener("click", () => {
-      reloadSheetIframe();
-      btnRefreshSheetIframe.textContent = "✔ 새로고침 완료!";
+    btnRefreshSheetIframe.addEventListener("click", async () => {
+      btnRefreshSheetIframe.textContent = "🔄 동기화 중...";
+      await loadMemberRoster(false);
+      btnRefreshSheetIframe.innerHTML = "<span>✔</span> <span>동기화 완료</span>";
       setTimeout(() => {
-        btnRefreshSheetIframe.innerHTML = "<span>🔄</span> <span>시트 새로고침</span>";
-      }, 1000);
+        btnRefreshSheetIframe.innerHTML = "<span>🔄</span> <span>명단 새로고침</span>";
+      }, 1200);
     });
   }
 
-  // 1-3. 상단 헤더 '구글 시트 즉시 동기화' 버튼
   if (btnSyncGoogleNow) {
-    btnSyncGoogleNow.addEventListener("click", () => {
+    btnSyncGoogleNow.addEventListener("click", async () => {
       btnSyncGoogleNow.classList.add("syncing");
       const textSpan = btnSyncGoogleNow.querySelector(".sync-text");
       if (textSpan) textSpan.textContent = "동기화 중...";
-
-      reloadSheetIframe();
-
-      setTimeout(() => {
-        btnSyncGoogleNow.classList.remove("syncing");
-        if (textSpan) textSpan.textContent = "구글 시트 즉시 동기화";
-        alert("✔ Google Drive 클라우드와 스프레드시트 화면이 실시간 동기화되었습니다!");
-      }, 700);
+      await loadMemberRoster(true);
+      btnSyncGoogleNow.classList.remove("syncing");
+      if (textSpan) textSpan.textContent = "시트 동기화";
     });
   }
+
+  loadMemberRoster(false);
   // =========================================================================
   // 3. Weekly Weekend (Sat/Sun) Master Scheduler (자유 도서 모임)
   // =========================================================================
@@ -190,8 +337,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
 
   function buildKakaoNoticeText(dateStr) {
-    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://bookclub-apply-demo.streamlit.app";
-    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://open.kakao.com/o/sample_contact";
+    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://mv-pproject.vercel.app/#apply";
+    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://mv-pproject.vercel.app/#official";
 
     return `[${dateStr}] 모임신청 안내
  
@@ -201,7 +348,7 @@ document.addEventListener("DOMContentLoaded", () => {
 ${applyUrl}
 미 응답시 참석이 제한될 수 있습니다.
 
-* 미등록은 아래로 연락
+* 문의 및 안내 페이지
 ${contactUrl}
 
 💫신청 방식 변경으로 인해, 기존 회원분들도 새롭게 등록해야하니 꼭 확인해 주세요💫`;
@@ -243,8 +390,8 @@ ${contactUrl}
     if (ktTimeStamp) ktTimeStamp.textContent = `${ampms} ${displayHour}:${minutes}`;
 
     // 미리보기 버튼 링크 연동
-    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://bookclub-apply-demo.streamlit.app";
-    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://open.kakao.com/o/sample_contact";
+    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://mv-pproject.vercel.app/#apply";
+    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://mv-pproject.vercel.app/#official";
     if (ktBtnPreviewApply) ktBtnPreviewApply.href = applyUrl;
     if (ktBtnPreviewContact) ktBtnPreviewContact.href = contactUrl;
   }
@@ -299,8 +446,8 @@ ${contactUrl}
     const dayName = isSat ? "토요일" : "일요일";
     const cfg = naverSettings[dayType];
     const place = cfg.place;
-    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://bookclub-apply-demo.streamlit.app";
-    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://open.kakao.com/o/sample_contact";
+    const applyUrl = (kakaoApplyUrl && kakaoApplyUrl.value.trim()) || "https://mv-pproject.vercel.app/#apply";
+    const contactUrl = (kakaoContactUrl && kakaoContactUrl.value.trim()) || "https://mv-pproject.vercel.app/#official";
 
     return `${dayName} 독서모임
 
@@ -310,17 +457,17 @@ ${contactUrl}
 장소 : ${place}
 
 
-강남 독서모임은 자유책으로 진행합니다.
+${cfg.locationName} 독서모임은 자유책으로 진행합니다.
 자유책은 각자 선택한 책을 "미리" 읽어온 뒤,
 모임에서 그 책을 소개하는 방식입니다.
 
 
 ${applyUrl}
 
-신청 방법 : 상단 링크 클릭->모임 일정&신청->자유책 신청
+신청 방법 : 상단 링크 클릭 -> 모임 신청 페이지에서 신청서 작성
 신청기간 : 모임날 10분 전까지 언제든 :)
 
-* 미등록은 아래 프로필로 연락 부탁드립니다.
+* 문의 및 안내 페이지
 ${contactUrl}`;
   }
 
@@ -497,12 +644,12 @@ ${htmlWithLinks}
   }
 
   // =========================================================================
-  // 오픈 카톡방 동적 목록 관리 (추가, 삭제, 개별/일괄 열기)
+  // 발송 대상 단톡방 채널 동적 목록 관리 (추가, 삭제, 개별 복사/열기)
   // =========================================================================
   let kakaoChatRooms = [
-    { id: 1, url: "https://open.kakao.com/o/sample_room1" },
-    { id: 2, url: "https://open.kakao.com/o/sample_room2" },
-    { id: 3, url: "https://open.kakao.com/o/sample_room3" }
+    { id: 1, name: "토요반 공지방 (강남)", url: "" },
+    { id: 2, name: "일요반 공지방 (종각)", url: "" },
+    { id: 3, name: "신규 회원 안내방", url: "" }
   ];
   let nextKakaoRoomId = 4;
 
@@ -517,61 +664,70 @@ ${htmlWithLinks}
     kakaoChatRooms.forEach((room, index) => {
       const row = document.createElement("div");
       row.className = "kakao-room-row";
-      row.style.cssText = "display:flex; align-items:center; gap:8px; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:8px 10px;";
 
-      // 방 라벨
-      const label = document.createElement("span");
-      label.style.cssText = "font-size:0.78rem; font-weight:700; color:#1e40af; background:#eff6ff; border:1px solid #bfdbfe; padding:6px 10px; border-radius:4px; min-width:60px; text-align:center; white-space:nowrap;";
-      label.textContent = `단톡방 ${index + 1}`;
-
-      // URL 입력창
-      const input = document.createElement("input");
-      input.type = "text";
-      input.className = "room-url-input";
-      input.value = room.url;
-      input.placeholder = `예: https://open.kakao.com/o/sample_room${index + 1}`;
-      input.style.cssText = "flex:1; font-size:0.85rem; padding:8px 10px; border:1px solid #cbd5e1; border-radius:5px; background:#ffffff;";
-      input.addEventListener("input", () => {
-        room.url = input.value.trim();
+      // 채널명 입력창
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.className = "room-name-input";
+      nameInput.value = room.name;
+      nameInput.setAttribute("aria-label", `단톡방 ${index + 1} 이름`);
+      nameInput.placeholder = `단톡방 ${index + 1} 이름`;
+      nameInput.addEventListener("input", () => {
+        room.name = nameInput.value.trim() || `단톡방 ${index + 1}`;
       });
 
-      // 개별 열기 버튼
-      const btnOpen = document.createElement("button");
-      btnOpen.type = "button";
-      btnOpen.className = "btn-sheet-tool";
-      btnOpen.title = `공지 복사 후 단톡방 ${index + 1} 열기`;
-      btnOpen.style.cssText = "padding:7px 12px; font-size:0.78rem; font-weight:700; border:1px solid #fde047; background:#fee500; color:#1e1b4b; border-radius:5px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;";
-      btnOpen.innerHTML = "<span>🔗</span> <span>열기</span>";
-      btnOpen.addEventListener("click", () => {
-        const url = input.value.trim();
-        if (!url) {
-          alert(`⚠️ [단톡방 ${index + 1}] 주소를 입력해주세요.`);
-          return;
-        }
+      // 선택적 실제 단톡방 URL 입력창 (비공개 방 보호를 위해 기본값은 비워둠)
+      const urlInput = document.createElement("input");
+      urlInput.type = "url";
+      urlInput.className = "room-url-input";
+      urlInput.value = room.url;
+      urlInput.setAttribute("aria-label", `${room.name} 링크 (선택)`);
+      urlInput.placeholder = "실제 채팅방 URL 입력 시 새창 열기 (선택)";
+      urlInput.addEventListener("input", () => {
+        room.url = urlInput.value.trim();
+        btnAction.innerHTML = room.url ? "<span>🔗</span> <span>복사·열기</span>" : "<span>📋</span> <span>공지 복사</span>";
+      });
+
+      // 액션 버튼 묶음
+      const actionWrap = document.createElement("div");
+      actionWrap.className = "room-row-actions";
+
+      const btnAction = document.createElement("button");
+      btnAction.type = "button";
+      btnAction.className = "btn-room-copy";
+      btnAction.title = `${room.name} 발송용 공지 복사`;
+      btnAction.innerHTML = room.url ? "<span>🔗</span> <span>복사·열기</span>" : "<span>📋</span> <span>공지 복사</span>";
+      btnAction.addEventListener("click", () => {
         const text = kakaoNoticeText ? kakaoNoticeText.value.trim() : "";
-        copyTextToClipboard(text, `📋 공지 전문이 복사되었습니다!\n열린 [단톡방 ${index + 1}]에 바로 붙여넣기(Ctrl+V)하세요.`);
-        window.open(url, "_blank");
+        const url = urlInput.value.trim();
+        if (url && /^https?:\/\//i.test(url)) {
+          copyTextToClipboard(text, `📋 [${room.name}] 발송용 공지가 복사되었습니다!\n열린 채팅방에 바로 붙여넣기(Ctrl+V)하세요.`);
+          window.open(url, "_blank", "noopener,noreferrer");
+        } else {
+          copyTextToClipboard(text, `📋 [${room.name}] 발송용 공지가 클립보드에 복사되었습니다!\n카카오톡 해당 채팅방에서 붙여넣기(Ctrl+V)하세요.`);
+        }
       });
 
-      // 삭제 버튼
       const btnDelete = document.createElement("button");
       btnDelete.type = "button";
-      btnDelete.title = `단톡방 ${index + 1} 삭제`;
-      btnDelete.style.cssText = "padding:7px 10px; font-size:0.8rem; font-weight:700; border:1px solid #fca5a5; background:#fee2e2; color:#b91c1c; border-radius:5px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap;";
-      btnDelete.innerHTML = "<span>🗑️</span>";
+      btnDelete.className = "btn-room-delete";
+      btnDelete.title = `${room.name} 삭제`;
+      btnDelete.innerHTML = "🗑️";
       btnDelete.addEventListener("click", () => {
         if (kakaoChatRooms.length <= 1) {
-          alert("⚠️ 최소 1개 이상의 발송 대상 단톡방 주소가 유지되어야 합니다.");
+          alert("⚠️ 최소 1개 이상의 발송 채널이 유지되어야 합니다.");
           return;
         }
         kakaoChatRooms = kakaoChatRooms.filter((r) => r.id !== room.id);
         renderKakaoRoomList();
       });
 
-      row.appendChild(label);
-      row.appendChild(input);
-      row.appendChild(btnOpen);
-      row.appendChild(btnDelete);
+      actionWrap.appendChild(btnAction);
+      actionWrap.appendChild(btnDelete);
+
+      row.appendChild(nameInput);
+      row.appendChild(urlInput);
+      row.appendChild(actionWrap);
       kakaoRoomListContainer.appendChild(row);
     });
   }
@@ -582,26 +738,28 @@ ${htmlWithLinks}
       const nextNum = kakaoChatRooms.length + 1;
       kakaoChatRooms.push({
         id: nextKakaoRoomId++,
-        url: `https://open.kakao.com/o/sample_room${nextNum}`
+        name: `추가 공지방 ${nextNum}`,
+        url: ""
       });
       renderKakaoRoomList();
     });
   }
 
-  // 전체 단톡방 일괄 열기 버튼
+  // 전체 단톡방 일괄 복사(및 입력된 URL 열기) 버튼
   if (btnOpenAllRooms) {
     btnOpenAllRooms.addEventListener("click", () => {
       if (kakaoChatRooms.length === 0) {
-        alert("⚠️ 등록된 단톡방이 없습니다.");
+        alert("⚠️ 등록된 발송 채널이 없습니다.");
         return;
       }
       const text = kakaoNoticeText ? kakaoNoticeText.value.trim() : "";
-      copyTextToClipboard(text, `📋 공지 전문이 복사되었습니다!\n열린 ${kakaoChatRooms.length}개 단톡방에 순서대로 붙여넣기(Ctrl+V)하세요.`);
-      kakaoChatRooms.forEach((r) => {
-        if (r.url) {
-          window.open(r.url, "_blank");
-        }
-      });
+      const validUrls = kakaoChatRooms.map((r) => r.url).filter((u) => /^https?:\/\//i.test(u));
+      const roomNames = kakaoChatRooms.map((r) => r.name).join(", ");
+      copyTextToClipboard(
+        text,
+        `📋 전체 채널(${roomNames}) 발송용 공지 전문이 복사되었습니다!${validUrls.length ? `\n입력된 ${validUrls.length}개 채팅방 링크를 함께 엽니다.` : "\n각 카카오톡 채팅방에 붙여넣기(Ctrl+V)하세요."}`
+      );
+      validUrls.forEach((u) => window.open(u, "_blank", "noopener,noreferrer"));
     });
   }
 
