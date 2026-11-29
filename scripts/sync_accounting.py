@@ -113,12 +113,14 @@ def process_accounting_data(csv_text: str):
             if "총계" in col and idx + 1 < len(row):
                 total_expense_from_sheet = parse_won(row[idx + 1])
 
-        # 좌측: 입금 행 (일자, 이름, 금액)
+        # 좌측: 입금 행 (일자, 이름, 금액, 비고[반 구분])
         if len(row) >= 3 and date_regex.match(row[0].strip()):
             amount_val = parse_won(row[2])
+            div_note = row[3].strip() if len(row) > 3 and row[3].strip() and "₩" not in row[3] else "주말 정기반"
             income_items.append({
                 "date": row[0].strip(),
                 "name": mask_name(row[1].strip()),
+                "division": div_note,
                 "amount": f"₩{amount_val:,}",
                 "amountRaw": amount_val,
                 "type": "income"

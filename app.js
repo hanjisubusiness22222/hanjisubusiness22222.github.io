@@ -5,11 +5,8 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
-  // 1. Official Google Spreadsheet (Apps Script JSON) Member Roster Integration
+  // 1. Official Google Spreadsheet Ledger-Driven Member Roster (장부 단일 원본 연동)
   // =========================================================================
-
-  const APPS_SCRIPT_MEMBER_API = "https://script.google.com/macros/s/AKfycbwC8jd6hk6Hqp4cd3cw8Rvanc8GZgBBQaBlE8ZFcrnpFIqe9ooJo2ExyNzcVn37QKvLVg/exec";
-  const MEMBERS_FALLBACK_JSON = "data/members_latest.json";
 
   const btnRefreshSheetIframe = document.getElementById("btnRefreshSheetIframe");
   const btnSyncGoogleNow = document.getElementById("btnSyncGoogleNow");
@@ -65,32 +62,31 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/'/g, "&#039;");
   }
 
-  // 공개 페이지용 이름 마스킹 유틸 (예: 한지수 -> 한*수)
-  function maskMemberName(name) {
-    if (!name) return "-";
-    const clean = String(name).trim();
-    if (clean.includes("*")) return clean;
-    if (clean.length <= 1) return clean;
-    if (clean.length === 2) return clean[0] + "*";
-    return clean[0] + "*".repeat(clean.length - 2) + clean[clean.length - 1];
-  }
+  // 회계 장부(입금 내역 + 환불/탈퇴 출금 내역)로부터 등록 회원 명단 자동 생성
+  function syncMemberRosterFromLedger(incomeRows, expenseRows) {
+    const withdrawnNames = new Set();
+    (expenseRows || []).forEach((exp) => {
+      const raw = String(exp.name || "").trim();
+      if (!raw) return;
+      const baseName = raw.split("(")[0].trim();
+      if (baseName) withdrawnNames.add(baseName);
+    });
 
-  function normalizeSheetRow(row, idx) {
-    const rawName = row.name || row["성명"] || row["이름"] || "";
-    const session = row.sessionLabel || row.division || row["신청과정"] || "1부 · 토요반";
-    const bookOrMotto = row.book || row["선물도서"] || row.motto || row["새학기한마디"] || "자유 도서 지참";
-    const rawStatus = row.feeStatus || row.status || row["입금상태"] || "납부완료";
-    const isConfirmed = String(rawStatus).includes("완료") || String(rawStatus).includes("확정");
-    const rawDate = row.joinedAt || row.createdAt || row["신청일시"] || "2026.11";
-    const shortDate = String(rawDate).slice(0, 10).replace(/-/g, ".");
-    return {
-      id: row.studentId || row.id || row["학번"] || `2026-${String(idx + 1).padStart(3, "0")}`,
-      name: maskMemberName(rawName),
-      division: String(session),
-      book: String(bookOrMotto),
-      feeStatus: isConfirmed ? "납부완료" : "확인대기",
-      joinedAt: shortDate
-    };
+    allMembers = (incomeRows || []).map((item, idx) => {
+      const maskedName = String(item.name || "-").trim();
+      const isWithdrawn = withdrawnNames.has(maskedName);
+      const cleanFee = String(item.amount || "₩20,000").replace(/^\+/, "");
+      return {
+        id: `M-${String(idx + 1).padStart(3, "0")}`,
+        name: maskedName,
+        division: String(item.division || "주말 정기반").trim() || "주말 정기반",
+        fee: cleanFee,
+        status: isWithdrawn ? "탈퇴·환불" : "활동 회원",
+        joinedAt: String(item.date || "-")
+      };
+    });
+
+    renderMemberRoster();
   }
 
   function renderMemberRoster() {
@@ -98,22 +94,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const keyword = (memberSearchInput ? memberSearchInput.value : "").trim().toLowerCase();
     const divFilter = memberDivisionFilter ? memberDivisionFilter.value : "all";
 
-    const confirmedTotal = allMembers.filter((m) => m.feeStatus === "납부완료").length;
-    const pendingTotal = allMembers.length - confirmedTotal;
+    const activeTotal = allMembers.filter((m) => m.status === "활동 회원").length;
+    const withdrawnTotal = allMembers.length - activeTotal;
     if (memberTotalCount) memberTotalCount.textContent = String(allMembers.length);
-    if (memberConfirmedCount) memberConfirmedCount.textContent = String(confirmedTotal);
-    if (memberPendingCount) memberPendingCount.textContent = String(pendingTotal);
+    if (memberConfirmedCount) memberConfirmedCount.textContent = String(activeTotal);
+    if (memberPendingCount) memberPendingCount.textContent = String(withdrawnTotal);
 
     const filtered = allMembers.filter((m) => {
       const matchDiv =
         divFilter === "all" ||
-        (divFilter === "1부" && (m.division.includes("1부") || m.division.includes("토요") || m.division.includes("전체"))) ||
-        (divFilter === "2부" && (m.division.includes("2부") || m.division.includes("일요") || m.division.includes("전체")));
+        (divFilter === "active" && m.status === "활동 회원") ||
+        (divFilter === "withdrawn" && m.status === "탈퇴·환불") ||
+        (divFilter === "토요반" && m.division.includes("토요")) ||
+        (divFilter === "일요반" && m.division.includes("일요"));
       const matchKw =
         !keyword ||
         m.name.toLowerCase().includes(keyword) ||
         m.division.toLowerCase().includes(keyword) ||
-        m.book.toLowerCase().includes(keyword) ||
+        m.status.toLowerCase().includes(keyword) ||
+        m.joinedAt.toLowerCase().includes(keyword) ||
         m.id.toLowerCase().includes(keyword);
       return matchDiv && matchKw;
     });
@@ -128,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (memberEmptyState) memberEmptyState.style.display = "none";
 
     memberRosterTbody.innerHTML = filtered.map((m) => {
-      const badgeStyle = m.feeStatus === "납부완료"
+      const badgeStyle = m.status === "활동 회원"
         ? "background:#dcfce7; color:#166534; border:1px solid #bbf7d0;"
         : "background:#fef3c7; color:#92400e; border:1px solid #fde68a;";
       return `
@@ -136,9 +135,9 @@ document.addEventListener("DOMContentLoaded", () => {
           <td style="padding:11px 16px; color:#64748b; font-family:monospace; font-size:0.8rem;">${escapeHtml(m.id)}</td>
           <td style="padding:11px 12px; font-weight:700; color:#0f172a;">${escapeHtml(m.name)}</td>
           <td style="padding:11px 12px; color:#334155;">${escapeHtml(m.division)}</td>
-          <td style="padding:11px 12px; color:#475569;">${escapeHtml(m.book)}</td>
+          <td style="padding:11px 12px; color:#059669; font-weight:700;">${escapeHtml(m.fee)}</td>
           <td style="padding:11px 12px;">
-            <span style="${badgeStyle} font-size:0.74rem; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap;">${escapeHtml(m.feeStatus)}</span>
+            <span style="${badgeStyle} font-size:0.74rem; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap;">${escapeHtml(m.status)}</span>
           </td>
           <td style="padding:11px 16px; text-align:right; color:#64748b; font-size:0.8rem;">${escapeHtml(m.joinedAt)}</td>
         </tr>
@@ -147,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (memberMobileCards) {
       memberMobileCards.innerHTML = filtered.map((m) => {
-        const badgeStyle = m.feeStatus === "납부완료"
+        const badgeStyle = m.status === "활동 회원"
           ? "background:#dcfce7; color:#166534; border:1px solid #bbf7d0;"
           : "background:#fef3c7; color:#92400e; border:1px solid #fde68a;";
         return `
@@ -157,59 +156,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 <strong style="font-size:0.92rem; color:#0f172a;">${escapeHtml(m.name)}</strong>
                 <span style="font-size:0.75rem; color:#64748b; margin-left:6px;">${escapeHtml(m.id)}</span>
               </div>
-              <span style="${badgeStyle} font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:999px;">${escapeHtml(m.feeStatus)}</span>
+              <span style="${badgeStyle} font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:999px;">${escapeHtml(m.status)}</span>
             </div>
-            <div style="font-size:0.8rem; color:#334155; margin-bottom:3px;">📌 ${escapeHtml(m.division)}</div>
-            <div style="font-size:0.8rem; color:#475569; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-              <span>📖 ${escapeHtml(m.book)}</span>
+            <div style="font-size:0.8rem; color:#334155; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span>📌 ${escapeHtml(m.division)} · 회비 ${escapeHtml(m.fee)}</span>
               <span style="color:#94a3b8; font-size:0.75rem;">${escapeHtml(m.joinedAt)}</span>
             </div>
           </div>
         `;
       }).join("");
-    }
-  }
-
-  async function loadMemberRoster(showFeedback = false) {
-    // 1차: 로컬 백업 JSON 즉시 로드 (빠른 초기 렌더링)
-    if (allMembers.length === 0) {
-      try {
-        const localRes = await fetch(MEMBERS_FALLBACK_JSON + "?v=" + Date.now());
-        if (localRes.ok) {
-          const localJson = await localRes.json();
-          if (Array.isArray(localJson.members) && localJson.members.length > 0) {
-            allMembers = localJson.members.map(normalizeSheetRow);
-            renderMemberRoster();
-          }
-        }
-      } catch (e) {
-        // ignore fallback error
-      }
-    }
-
-    // 2차: 실시간 Google Sheets Apps Script 웹앱 JSON 동기화
-    try {
-      const liveRes = await fetch(APPS_SCRIPT_MEMBER_API + "?t=" + Date.now());
-      if (liveRes.ok) {
-        const liveJson = await liveRes.json();
-        const rows = Array.isArray(liveJson) ? liveJson : (liveJson.data || liveJson.records || liveJson.rows || []);
-        if (Array.isArray(rows) && rows.length > 0) {
-          allMembers = rows.map(normalizeSheetRow);
-          renderMemberRoster();
-          if (memberSyncMeta) {
-            const now = new Date();
-            const hh = String(now.getHours()).padStart(2, "0");
-            const mm = String(now.getMinutes()).padStart(2, "0");
-            memberSyncMeta.textContent = `Google Sheets 실시간 연동 완료 (최근 갱신 ${hh}:${mm} · 총 ${allMembers.length}명)`;
-          }
-        }
-      }
-    } catch (e) {
-      // 오프라인 또는 제한 환경에서는 검증된 백업 명단 유지
-    }
-
-    if (showFeedback) {
-      alert(`✔ 구글 시트 회원 명단 동기화가 완료되었습니다! (현재 ${allMembers.length}명 조회 중)`);
     }
   }
 
@@ -219,30 +174,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (memberDivisionFilter) {
     memberDivisionFilter.addEventListener("change", renderMemberRoster);
   }
-
-  if (btnRefreshSheetIframe) {
-    btnRefreshSheetIframe.addEventListener("click", async () => {
-      btnRefreshSheetIframe.textContent = "🔄 동기화 중...";
-      await loadMemberRoster(false);
-      btnRefreshSheetIframe.innerHTML = "<span>✔</span> <span>동기화 완료</span>";
-      setTimeout(() => {
-        btnRefreshSheetIframe.innerHTML = "<span>🔄</span> <span>명단 새로고침</span>";
-      }, 1200);
-    });
-  }
-
-  if (btnSyncGoogleNow) {
-    btnSyncGoogleNow.addEventListener("click", async () => {
-      btnSyncGoogleNow.classList.add("syncing");
-      const textSpan = btnSyncGoogleNow.querySelector(".sync-text");
-      if (textSpan) textSpan.textContent = "동기화 중...";
-      await loadMemberRoster(true);
-      btnSyncGoogleNow.classList.remove("syncing");
-      if (textSpan) textSpan.textContent = "시트 동기화";
-    });
-  }
-
-  loadMemberRoster(false);
   // =========================================================================
   // 3. Weekly Weekend (Sat/Sun) Master Scheduler (자유 도서 모임)
   // =========================================================================
@@ -892,21 +823,52 @@ ${htmlWithLinks}
     });
   }
 
-  // 회계 장부 새로고침 함수
-  function reloadAccountingIframe() {
+  // 회계 장부 & 회원 명단 통합 새로고침 함수
+  async function reloadAccountingIframe(showAlert = false) {
     if (accountingSheetIframe) {
       accountingSheetIframe.src = ACCOUNTING_SHEET_EMBED_URL + "&t=" + Date.now();
     }
-    fetchLiveAccountingData();
+    await fetchLiveAccountingData();
+    if (memberSyncMeta) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      memberSyncMeta.textContent = `회계 장부 시트 동기화 완료 (최근 갱신 ${hh}:${mm} · 총 ${allMembers.length}명)`;
+    }
+    if (showAlert) {
+      alert(`✔ 회계 장부 및 등록 회원 명단(${allMembers.length}명)이 구글 시트와 동기화되었습니다!`);
+    }
   }
 
   if (btnRefreshAccountingSheet) {
-    btnRefreshAccountingSheet.addEventListener("click", () => {
-      reloadAccountingIframe();
+    btnRefreshAccountingSheet.addEventListener("click", async () => {
+      await reloadAccountingIframe(false);
       btnRefreshAccountingSheet.textContent = "✔ 갱신 완료!";
       setTimeout(() => {
         btnRefreshAccountingSheet.innerHTML = "<span>🔄</span> <span>장부 새로고침</span>";
       }, 1200);
+    });
+  }
+
+  if (btnRefreshSheetIframe) {
+    btnRefreshSheetIframe.addEventListener("click", async () => {
+      btnRefreshSheetIframe.textContent = "🔄 동기화 중...";
+      await reloadAccountingIframe(false);
+      btnRefreshSheetIframe.innerHTML = "<span>✔</span> <span>동기화 완료</span>";
+      setTimeout(() => {
+        btnRefreshSheetIframe.innerHTML = "<span>🔄</span> <span>명단 새로고침</span>";
+      }, 1200);
+    });
+  }
+
+  if (btnSyncGoogleNow) {
+    btnSyncGoogleNow.addEventListener("click", async () => {
+      btnSyncGoogleNow.classList.add("syncing");
+      const textSpan = btnSyncGoogleNow.querySelector(".sync-text");
+      if (textSpan) textSpan.textContent = "동기화 중...";
+      await reloadAccountingIframe(true);
+      btnSyncGoogleNow.classList.remove("syncing");
+      if (textSpan) textSpan.textContent = "시트 동기화";
     });
   }
 
@@ -997,6 +959,9 @@ ${htmlWithLinks}
       s.expenseCount || expenseRows.length,
       incomeRows.length
     );
+
+    // 장부 입금·환불 내역으로부터 STEP 3 회원 명단 동기화
+    syncMemberRosterFromLedger(incomeRows, expenseRows);
 
     // 입금 테이블
     const incomeTbody = document.getElementById("accountingIncomeTbody");
@@ -1114,9 +1079,11 @@ ${htmlWithLinks}
       // 일자 행 파싱 (예: 2026.10.01)
       if (cols[0] && /^\d{4}\.\d{2}\.\d{2}$/.test(cols[0])) {
         const amtNum = parseWon(cols[2]) || 20000;
+        const divNote = (cols[3] && !cols[3].includes("₩")) ? cols[3].trim() : "주말 정기반";
         incomeList.push({
           date: cols[0],
           name: maskName(cols[1] || "-"),
+          division: divNote || "주말 정기반",
           amountRaw: amtNum,
           amount: "₩" + amtNum.toLocaleString()
         });
@@ -1149,6 +1116,9 @@ ${htmlWithLinks}
       expenseList.length,
       incomeList.length
     );
+
+    // 장부 입금·환불 내역으로부터 STEP 3 회원 명단 자동 생성
+    syncMemberRosterFromLedger(incomeList, expenseList);
 
     // 입금 테이블 렌더
     const incomeTbody = document.getElementById("accountingIncomeTbody");

@@ -1,6 +1,6 @@
 {
   "status": "success",
-  "lastSyncedAt": "2026-11-29 12:22:58 KST",
+  "lastSyncedAt": "2026-11-29 21:33:00 KST",
   "syncSource": "Google Sheets v4 API Pipeline (GitHub Actions)",
   "sheetUrl": "https://docs.google.com/spreadsheets/d/1QjELjB_rJuvDJGJ7XpjH3Tt3YKNsEbHh4AwiR6rH0Yc/edit?gid=0#gid=0",
   "summary": {
@@ -17,62 +17,21 @@
     "isSurplus": true
   },
   "incomeList": [
-    {
-      "date": "2026.10.01",
-      "name": "a*a",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.02",
-      "name": "b*b",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.03",
-      "name": "c*c",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.04",
-      "name": "d*d",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.05",
-      "name": "e*e",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.06",
-      "name": "f*f",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.07",
-      "name": "g*g",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    },
-    {
-      "date": "2026.10.08",
-      "name": "h*h",
-      "amount": "₩20,000",
-      "amountRaw": 20000,
-      "type": "income"
-    }
+    { "date": "2026.10.03", "name": "김*늘", "division": "토요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.04", "name": "이*호", "division": "일요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.05", "name": "박*윤", "division": "토요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.10", "name": "최*재", "division": "토요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.11", "name": "정*은", "division": "일요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.17", "name": "강*우", "division": "토요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.18", "name": "조*빈", "division": "일요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.24", "name": "윤*후", "division": "토요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.10.25", "name": "장*린", "division": "일요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.01", "name": "임*현", "division": "토요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.07", "name": "한*희", "division": "토요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.08", "name": "오*민", "division": "일요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.14", "name": "신*진", "division": "토요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.15", "name": "배*훈", "division": "일요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" },
+    { "date": "2026.11.21", "name": "송*아", "division": "토요반", "amount": "₩20,000", "amountRaw": 20000, "type": "income" }
   ],
   "expenseList": [
     {
