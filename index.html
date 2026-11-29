@@ -106,41 +106,19 @@
           </div>
         </div>
 
-        <!-- 3) 프로젝트 포트폴리오 (최종 프로젝트 링크 + 개인 홈페이지 콘솔) -->
+        <!-- 3) 프로젝트 및 최종 프로젝트 링크 -->
         <div class="personal-subsection" id="section-projects">
-          <h2 class="personal-subheading">🚀 프로젝트 포트폴리오</h2>
+          <h2 class="personal-subheading">🚀 프로젝트</h2>
           <div class="personal-project-grid">
-            <!-- 기말 최종 프로젝트 카드 -->
-            <article class="personal-project-card featured-final-card">
-              <div class="project-card-top">
-                <span class="project-badge-final">★ 기말 최종 프로젝트 · 배포 완료</span>
-                <span class="project-tech-stack">React · TypeScript · Vercel · Google Sheets · Supabase</span>
-              </div>
-              <h3>🪐 2026 플래닛 독서학교 — 연말모임 통합 신청·운영 홈페이지</h3>
-              <p>
-                연말 독서모임 홍보·안내, AI 챗봇 문의 응대, 참가 신청 및 학생증 자동 발급부터
-                운영진용 실시간 명단 확인, 교실 분단 자리배치, 명찰 인쇄, 회비 정산 공유까지 하나로 통합한 웹 서비스입니다.
-              </p>
-              <div class="project-card-actions">
-                <a href="https://mv-pproject.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-live">
-                  🌐 최종 프로젝트 공개 URL 열기 ↗
-                </a>
-                <a href="https://github.com/hanjisubusiness22222/MVPproject" target="_blank" rel="noopener noreferrer" class="btn-project-repo">
-                  🐙 최종 프로젝트 GitHub ↗
-                </a>
-              </div>
-            </article>
-
             <!-- 개인 홈페이지 완성 프로젝트 카드 -->
             <article class="personal-project-card">
               <div class="project-card-top">
-                <span class="project-badge-current">✔ 개인 홈페이지 과제 · 현재 페이지</span>
-                <span class="project-tech-stack">HTML5 · CSS3 · Vanilla JS · Google Sheets 연동 · GitHub Actions</span>
+                <span class="project-badge-current">✔ 개인 홈페이지 · 현재 페이지</span>
+                <span class="project-tech-stack">HTML5 · CSS3 · Vanilla JS · Google Sheets 연동</span>
               </div>
               <h3>📚 BookLink — 주말 정기 독서모임 통합 운영 콘솔</h3>
               <p>
-                매주 토·일 자유책 정기모임 일정을 자동 계산해 카카오톡·네이버 카페 공지문을 동시에 생성하고,
-                회계 장부 시트와 단일 원본으로 연동되는 등록 회원 명단 및 회비 투명성 대시보드를 한 페이지에서 제공하는 웹 콘솔입니다.
+                실제 익숙해진 기존 방식을 좀 더 적응하기 쉽고 편하게 기능을 설계하는 것이 주요 목표였습니다. 그래서 한 페이지에서 워크플로우 대로 작업을 할 수 있게 배치했고 기존에 익숙한 방식과 경쟁할 수 있도록 신경 썼습니다.
               </p>
               <div class="project-card-actions">
                 <a href="#weekendMasterBar" class="btn-project-scroll">
@@ -151,18 +129,34 @@
                 </a>
               </div>
             </article>
+
+            <!-- 최종 프로젝트 링크 (기타 상세 설명 제외, 링크만 연결) -->
+            <article class="personal-project-card" style="justify-content:center;">
+              <div class="project-card-top">
+                <span class="project-badge-final">최종 프로젝트 링크</span>
+              </div>
+              <h3>기말 최종 프로젝트 바로가기</h3>
+              <div class="project-card-actions">
+                <a href="https://mv-pproject.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-live">
+                  🌐 최종 프로젝트 공개 URL ↗
+                </a>
+                <a href="https://github.com/hanjisubusiness22222/MVPproject" target="_blank" rel="noopener noreferrer" class="btn-project-repo">
+                  🐙 최종 프로젝트 GitHub ↗
+                </a>
+              </div>
+            </article>
           </div>
         </div>
 
-        <!-- 4) 학기 회고 -->
+        <!-- 4) 학기 회고 (MVP 사이트 README 11. 회고 원문 그대로 반영) -->
         <div class="personal-subsection" id="section-retrospective">
           <h2 class="personal-subheading">📝 학기 회고</h2>
           <div class="retrospective-box">
             <p>
-              실제 익숙해진 기존 방식을 좀 더 적응하기 쉽고 편하게 기능을 설계하는 것이 주요 목표였습니다. 그래서 한 페이지에서 워크플로우 대로 작업을 할 수 있게 배치했고 기존에 익숙한 방식과 경쟁할 수 있도록 신경 썼습니다.
+              기존 독서모임 연말모임에는 홍보, 신청, 총무, 진행 등 각 항목이 팀을 이루어 대략 10명 이상의 인원이 필요하였는데 웹사이트를 개발하고 나서는 더 적은 인원으로 효율적이고 효과적으로 연말모임 운영이 가능해졌습니다. 또한 실제로 연말모임을 준비하면서 계속 피드백을 받아 모바일 환경에서 불편함을 사용자 입장에서 좀 더 편하게 사용할 수 있도록 사용성을 개선했습니다. 또한 백엔드, 프론트엔드 개발은 처음이라 헤멘 적도 많았지만 수업을 들으면서 웹에 대한 구성을 배우고 실제로 이를 프로젝트에 적용할 수 있어 성장하는 모습이 보여서 유익했습니다.
             </p>
             <p>
-              한 학기 동안 정기모임 운영 콘솔(개인 홈페이지)에서 시작해 연말모임 통합 신청·운영 사이트(최종 프로젝트)까지 직접 기획하고 다듬어 보면서, 단순히 기능을 나열하는 것보다 모바일 화면 폭이나 비로그인 시크릿 창 같은 실제 사용자 환경에서 막힘없이 작동하도록 직접 검증하고 고쳐 나가는 과정이 가장 중요하다는 점을 배웠습니다.
+              결국 수업을 들으면서 하나의(혹은 그 이상의) 서비스를 만들어서 실제로 제공할 수 있었다는 점에서 감회가 새롭고 또 다른 프로젝트를 할 수 있는 용기를 받았습니다. 추후에는 연말모임과 같은 이벤트 페이지 뿐만 아니라 보편적인 서비스를 하는 페이지도 만들어 봤으면 좋겠습니다.
             </p>
           </div>
         </div>
