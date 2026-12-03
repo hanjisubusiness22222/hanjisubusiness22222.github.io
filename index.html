@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="독서모임 관리자 전용 운영 콘솔 - 구글 시트형 회원 관리 DB 및 멀티플랫폼 원클릭 공지 자동화 시스템">
-  <title>BookLink Admin - 독서모임 통합 관리 콘솔</title>
+  <title>한지수 · 개인 홈페이지 &amp; BookLink</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261129_06">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css?v=20261203_01">
   <script>
     try {
       ['booklink_members_v1', 'booklink_members_v2', 'booklink_members_v3', 'booklink_members_v4', 'booklink_members_v5'].forEach(function(k){ localStorage.removeItem(k); });
@@ -15,45 +16,32 @@
   </script>
 </head>
 <body class="console-body">
-  <!-- 관리자 탑 글로벌 네비게이션 헤더 -->
+  <!-- 상단 글로벌 네비게이션 헤더 -->
   <header class="console-header">
     <div class="header-left">
       <div class="console-logo">
-        <span class="logo-icon">📚</span>
-        <span class="logo-brand">BookLink <span class="badge-role">ADMIN CONSOLE</span></span>
+        <span class="logo-brand">BookLink <span class="badge-role">운영 도구</span></span>
       </div>
       <div class="header-status-pills">
         <span class="status-pill status-online" id="cloudSyncStatus">
-          <span class="status-dot"></span> Google Drive 동기화 활성
+          <span class="status-dot"></span> Google Sheets 연동
         </span>
       </div>
     </div>
 
     <!-- 빠른 바로가기 탭 네비게이션 -->
     <nav class="console-nav" aria-label="개인 홈페이지 및 관리자 기능 메뉴">
-      <a href="#section-about" class="nav-tab active" data-tab="about">
-        <span class="tab-icon">👤</span> 소개·포트폴리오
-      </a>
-      <a href="#section-kakao" class="nav-tab" data-tab="kakao">
-        <span class="tab-icon">💬</span> 1. 카톡 공지
-      </a>
-      <a href="#section-board" class="nav-tab" data-tab="board">
-        <span class="tab-icon">📝</span> 2. 카페 공지
-      </a>
-      <a href="#section-sheet" class="nav-tab" data-tab="sheet">
-        <span class="tab-icon">📊</span> 3. 회원 명단
-      </a>
-      <a href="#section-accounting" class="nav-tab" data-tab="accounting">
-        <span class="tab-icon">💰</span> 4. 회계 장부
-      </a>
-      <a href="#section-books" class="nav-tab" data-tab="books">
-        <span class="tab-icon">📸</span> 5. 책 사진 정리
-      </a>
+      <a href="#section-about" class="nav-tab active" data-tab="about">소개 · 포트폴리오</a>
+      <a href="#section-kakao" class="nav-tab" data-tab="kakao">01 카톡 공지</a>
+      <a href="#section-board" class="nav-tab" data-tab="board">02 카페 공지</a>
+      <a href="#section-sheet" class="nav-tab" data-tab="sheet">03 회원 명단</a>
+      <a href="#section-accounting" class="nav-tab" data-tab="accounting">04 회계 장부</a>
+      <a href="#section-books" class="nav-tab" data-tab="books">05 책 사진 정리</a>
     </nav>
 
     <div class="header-right">
       <button type="button" class="btn-header-action" id="btnSyncGoogleNow" title="구글 시트 회원·회계 DB 즉시 동기화">
-        <span class="sync-icon">🔄</span> <span class="sync-text">시트 동기화</span>
+        <span class="sync-text">시트 동기화</span>
       </button>
     </div>
   </header>
@@ -61,22 +49,22 @@
   <main class="console-main">
 
     <!-- ===================================================================
-         👤 개인 홈페이지 본문: 자기소개 · 관심 분야 · 프로젝트 포트폴리오 · 회고
+         개인 홈페이지 본문: 자기소개 · 관심 분야 · 프로젝트 포트폴리오 · 회고
          =================================================================== -->
     <section id="section-about" class="personal-home-section">
       <!-- 1) 자기소개 & 프로필 헤더 -->
       <div class="personal-hero-card">
         <div class="personal-hero-top">
           <div>
-            <span class="personal-eyebrow">HUFS · 2026-2 기술개발연구프로젝트 개인 홈페이지</span>
+            <span class="personal-eyebrow">HUFS · 2026-2 기술개발연구프로젝트</span>
             <h1 class="personal-name-title">안녕하세요, 실생활의 운영 불편을 웹으로 줄여나가는 <span>한지수</span>입니다.</h1>
           </div>
           <div class="personal-quick-links">
             <a href="#weekendMasterBar" class="btn-personal-primary">
-              ⬇️ 운영 콘솔 바로가기
+              운영 콘솔 바로가기 ↓
             </a>
             <a href="https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io" target="_blank" rel="noopener noreferrer" class="btn-personal-outline">
-              🐙 GitHub 저장소 ↗
+              GitHub 저장소 ↗
             </a>
           </div>
         </div>
@@ -86,20 +74,20 @@
 
         <!-- 2) 관심 분야 3열 카드 -->
         <div class="personal-subsection">
-          <h2 class="personal-subheading">💡 주요 관심 분야</h2>
+          <h2 class="personal-subheading">주요 관심 분야</h2>
           <div class="personal-interest-grid">
             <article class="personal-interest-item">
-              <span class="interest-tag">01 · Workflow Automation</span>
+              <span class="interest-tag">01</span>
               <h3>모임·커뮤니티 운영 자동화</h3>
               <p>매주 바뀌는 주말 날짜 계산, 카카오톡·네이버 카페 서식 변환, 다중 공지 채널 관리를 한 화면으로 묶어 운영진의 반복 시간을 줄이는 도구를 설계합니다.</p>
             </article>
             <article class="personal-interest-item">
-              <span class="interest-tag">02 · Sheet DB &amp; Transparency</span>
+              <span class="interest-tag">02</span>
               <h3>스프레드시트 기반 투명한 데이터 공유</h3>
               <p>비개발자 운영진도 익숙한 Google Sheets를 단일 데이터 원본으로 삼고, GitHub Actions와 웹 대시보드로 회원 명단·회계 현황을 투명하게 공개합니다.</p>
             </article>
             <article class="personal-interest-item">
-              <span class="interest-tag">03 · Mobile UX &amp; Verification</span>
+              <span class="interest-tag">03</span>
               <h3>모바일(375px) 사용성과 현장 검증</h3>
               <p>휴대전화 화면에서 가로 넘침 없이 모든 입력과 표가 읽히는지 점검하고, 시크릿 창·빈 결과 상황에서도 안내가 끊기지 않는 사용자 경험을 중요하게 생각합니다.</p>
             </article>
@@ -108,24 +96,24 @@
 
         <!-- 3) 프로젝트 및 최종 프로젝트 링크 -->
         <div class="personal-subsection" id="section-projects">
-          <h2 class="personal-subheading">🚀 프로젝트</h2>
+          <h2 class="personal-subheading">프로젝트</h2>
           <div class="personal-project-grid">
             <!-- 개인 홈페이지 완성 프로젝트 카드 -->
             <article class="personal-project-card">
               <div class="project-card-top">
-                <span class="project-badge-current">✔ 개인 홈페이지 · 현재 페이지</span>
+                <span class="project-badge-current">개인 홈페이지 · 현재 페이지</span>
                 <span class="project-tech-stack">HTML5 · CSS3 · Vanilla JS · Google Sheets 연동</span>
               </div>
-              <h3>📚 BookLink — 주말 정기 독서모임 통합 운영 콘솔</h3>
+              <h3>BookLink — 주말 정기 독서모임 통합 운영 콘솔</h3>
               <p>
                 실제 익숙해진 기존 방식을 좀 더 적응하기 쉽고 편하게 기능을 설계하는 것이 주요 목표였습니다. 그래서 한 페이지에서 워크플로우 대로 작업을 할 수 있게 배치했고 기존에 익숙한 방식과 경쟁할 수 있도록 신경 썼습니다.
               </p>
               <div class="project-card-actions">
                 <a href="#weekendMasterBar" class="btn-project-scroll">
-                  ⬇️ 아래 운영 콘솔 바로 써보기
+                  아래 운영 콘솔 써보기 ↓
                 </a>
                 <a href="https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io" target="_blank" rel="noopener noreferrer" class="btn-project-repo">
-                  🐙 개인 홈페이지 GitHub ↗
+                  개인 홈페이지 GitHub ↗
                 </a>
               </div>
             </article>
@@ -133,15 +121,15 @@
             <!-- 최종 프로젝트 링크 (기타 상세 설명 제외, 링크만 연결) -->
             <article class="personal-project-card" style="justify-content:center;">
               <div class="project-card-top">
-                <span class="project-badge-final">최종 프로젝트 링크</span>
+                <span class="project-badge-final">기말 프로젝트</span>
               </div>
               <h3>기말 최종 프로젝트 바로가기</h3>
               <div class="project-card-actions">
                 <a href="https://mv-pproject.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project-live">
-                  🌐 최종 프로젝트 공개 URL ↗
+                  최종 프로젝트 공개 URL ↗
                 </a>
                 <a href="https://github.com/hanjisubusiness22222/MVPproject" target="_blank" rel="noopener noreferrer" class="btn-project-repo">
-                  🐙 최종 프로젝트 GitHub ↗
+                  최종 프로젝트 GitHub ↗
                 </a>
               </div>
             </article>
@@ -150,7 +138,7 @@
 
         <!-- 4) 학기 회고 (MVP 사이트 README 11. 회고 원문 그대로 반영) -->
         <div class="personal-subsection" id="section-retrospective">
-          <h2 class="personal-subheading">📝 학기 회고</h2>
+          <h2 class="personal-subheading">학기 회고</h2>
           <div class="retrospective-box">
             <p>
               기존 독서모임 연말모임에는 홍보, 신청, 총무, 진행 등 각 항목이 팀을 이루어 대략 10명 이상의 인원이 필요하였는데 웹사이트를 개발하고 나서는 더 적은 인원으로 효율적이고 효과적으로 연말모임 운영이 가능해졌습니다. 또한 실제로 연말모임을 준비하면서 계속 피드백을 받아 모바일 환경에서 불편함을 사용자 입장에서 좀 더 편하게 사용할 수 있도록 사용성을 개선했습니다. 또한 백엔드, 프론트엔드 개발은 처음이라 헤멘 적도 많았지만 수업을 들으면서 웹에 대한 구성을 배우고 실제로 이를 프로젝트에 적용할 수 있어 성장하는 모습이 보여서 유익했습니다.
@@ -164,27 +152,27 @@
     </section>
 
     <!-- ===================================================================
-         🗓️ MASTER SCHEDULER: 매주 토·일 주말 정기모임(자유 도서) 스케줄러 컨트롤 바
+         MASTER SCHEDULER: 매주 토·일 주말 정기모임(자유 도서) 스케줄러 컨트롤 바
          =================================================================== -->
     <section class="weekend-master-bar" id="weekendMasterBar">
       <div class="master-bar-container">
         <div class="master-bar-left">
           <div class="master-badge">
             <span class="pulse-dot"></span>
-            <strong>WEEKEND SCHEDULE ENGINE · 자유 도서 모임</strong>
+            <strong>주말 정기모임 일정 · 자유 도서</strong>
           </div>
           <div class="master-title-box">
-            <h3>🗓️ 매주 토·일 주말 정기모임 일정 설정</h3>
-            <p>우리 모임은 <strong>토·일 양일 진행되는 자유 도서 모임</strong>입니다. 주말 날짜를 선택하시면 카톡 및 네이버 카페 공지가 즉시 자동 생성됩니다.</p>
+            <h3>매주 토·일 주말 정기모임 일정 설정</h3>
+            <p>우리 모임은 <strong>토·일 양일 진행되는 자유 도서 모임</strong>입니다. 주말 날짜를 선택하면 카톡 및 네이버 카페 공지가 자동 생성됩니다.</p>
           </div>
         </div>
 
         <div class="master-bar-controls">
           <!-- 퀵 주차 이동 버튼 -->
           <div class="quick-weekend-buttons">
-            <span class="control-label">주말 자동 계산:</span>
-            <button type="button" class="btn-quick-week active" id="btnWeekThis" data-offset="0">⚡ 이번 주말 (토·일)</button>
-            <button type="button" class="btn-quick-week" id="btnWeekNext" data-offset="1">📅 다음 주말 (토·일)</button>
+            <span class="control-label">주말 선택</span>
+            <button type="button" class="btn-quick-week active" id="btnWeekThis" data-offset="0">이번 주말 (토·일)</button>
+            <button type="button" class="btn-quick-week" id="btnWeekNext" data-offset="1">다음 주말 (토·일)</button>
           </div>
 
           <!-- 토·일 날짜 입력 및 공지 갱신 버튼 -->
@@ -192,25 +180,23 @@
             <div class="master-field master-date-field">
               <label for="masterDateRange">토·일 날짜 (자동 계산)</label>
               <div class="input-with-icon">
-                <input type="text" id="masterDateRange" value="10/03, 04" placeholder="예: 10/03, 04" style="width:100%; max-width:160px; font-weight:800; font-size:1.05rem; color:#1d4ed8; text-align:center;">
+                <input type="text" id="masterDateRange" value="10/03, 04" placeholder="예: 10/03, 04" style="width:100%; max-width:160px; font-weight:700; font-size:0.98rem; color:#0f172a; text-align:center;">
               </div>
             </div>
 
             <div class="master-field master-session-field" style="flex:1; min-width:200px;">
               <label>진행 세션 &amp; 도서 형식</label>
-              <div class="master-session-pill" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); padding:8px 12px; border-radius:6px; font-size:0.85rem; color:#f1f5f9; display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
-                <span style="color:#22c55e; font-weight:700;">✔ 토·일 양일 진행</span>
-                <span style="opacity:0.6;">|</span>
-                <span>토요일 / 일요일</span>
-                <span style="opacity:0.6;">|</span>
-                <span style="color:#93c5fd; font-weight:600;">📖 자유 도서 (각자 읽고 싶은 책 1권 지참)</span>
+              <div class="master-session-pill" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); padding:8px 12px; border-radius:6px; font-size:0.84rem; color:#e2e8f0; display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span style="color:#ffffff; font-weight:600;">토·일 양일 진행</span>
+                <span style="opacity:0.4;">·</span>
+                <span>자유 도서 (각자 읽고 싶은 책 1권 지참)</span>
               </div>
             </div>
 
             <div class="master-field master-btn-field">
               <label class="master-empty-label">&nbsp;</label>
               <button type="button" class="btn-apply-all" id="btnApplyAllNotices" title="카카오톡 & 네이버 카페 공지 동시 업데이트">
-                <span>⚡ 토·일 공지 일괄 갱신</span>
+                <span>토·일 공지 일괄 갱신</span>
               </button>
             </div>
           </div>
@@ -219,13 +205,13 @@
     </section>
 
     <!-- ===================================================================
-         STEP 1) 💬 카카오톡 공지 자동화 (관리자 나와의 채팅 전송)
+         STEP 1) 카카오톡 공지 자동화
          =================================================================== -->
     <section id="section-kakao" class="console-section active-section">
       <div class="section-title-bar">
-        <span class="cred-badge kakao-badge">STEP 1 · KAKAO MESSENGER BOT</span>
-        <h2>💬 카카오톡 공지 자동화 (매주 토·일 정기모임)</h2>
-        <p>매주 바뀌는 토·일 자유 도서 모임 일정을 확인하고, <strong>관리자 카카오톡 계정(나와의 채팅)</strong>으로 즉시 자동 발송하거나 원클릭 복사합니다.</p>
+        <span class="cred-badge kakao-badge">01 · 카카오톡 공지</span>
+        <h2>카카오톡 공지 작성 및 채널 관리</h2>
+        <p>매주 바뀌는 토·일 자유 도서 모임 일정을 확인하고, 카카오톡 공지 전문을 클립보드로 복사합니다.</p>
       </div>
 
       <div class="broadcast-main-grid">
@@ -233,8 +219,8 @@
         <div class="editor-panel-card">
           <div class="editor-head">
             <div>
-              <span class="section-badge-blue">KAKAO COMPOSER</span>
-              <h3>💬 카카오톡 공지 작성기</h3>
+              <span class="section-badge-blue">작성기</span>
+              <h3>카카오톡 공지 작성</h3>
             </div>
             <div class="editor-head-actions">
               <button type="button" id="btnDateThisWeek" class="btn-sample-tag">이번주 토·일</button>
@@ -245,26 +231,26 @@
 
           <form id="kakaoNoticeForm" class="notice-admin-form" onsubmit="return false;">
             <!-- 날짜 & 회차 입력부 -->
-            <div class="form-group kakao-date-box" style="background:#fefce8; border:1px solid #fef08a; padding:14px 16px; border-radius:8px;">
-              <label for="kakaoDate" style="color:#854d0e; font-weight:700; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:6px;">
-                <span>📅 토·일 모임 날짜 (공지 첫 줄 자동 연동)</span>
-                <span style="font-size:0.75rem; color:#a16207; font-weight:normal;">상단 주말 스케줄러와 실시간 연동됩니다</span>
+            <div class="form-group kakao-date-box" style="background:#f8fafc; border:1px solid #e2e8f0; padding:14px 16px; border-radius:8px;">
+              <label for="kakaoDate" style="color:#0f172a; font-weight:700; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:6px;">
+                <span>토·일 모임 날짜</span>
+                <span style="font-size:0.75rem; color:#64748b; font-weight:normal;">상단 주말 스케줄러와 연동</span>
               </label>
               <div class="kakao-date-inline-row" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span style="font-weight:800; font-size:1.05rem; color:#1e293b;">[</span>
-                <input type="text" id="kakaoDate" value="10/03, 04" placeholder="예: 10/03, 04" style="font-weight:700; font-size:1rem; color:#1e40af; flex:1; min-width:110px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff;" required>
-                <span style="font-weight:800; font-size:1rem; color:#1e293b; white-space:nowrap;">] 모임신청 안내</span>
+                <span style="font-weight:700; font-size:1rem; color:#334155;">[</span>
+                <input type="text" id="kakaoDate" value="10/03, 04" placeholder="예: 10/03, 04" style="font-weight:700; font-size:0.96rem; color:#0f172a; flex:1; min-width:110px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff;" required>
+                <span style="font-weight:700; font-size:0.95rem; color:#334155; white-space:nowrap;">] 모임신청 안내</span>
               </div>
             </div>
 
             <!-- 회원 명단 확인 URL & 회비 장부 URL 설정부 (로그인 없이 열리는 본 페이지 섹션 연동) -->
             <div class="form-grid-2" style="margin-top:12px; margin-bottom:12px;">
               <div class="form-group">
-                <label for="kakaoApplyUrl" style="font-size:0.83rem; font-weight:700; color:#334155;">🔗 ② 등록 회원 명단 확인 URL</label>
+                <label for="kakaoApplyUrl" style="font-size:0.83rem; font-weight:600; color:#334155;">등록 회원 명단 확인 URL</label>
                 <input type="text" id="kakaoApplyUrl" value="https://hanjisubusiness22222.github.io/#section-sheet" placeholder="예: https://hanjisubusiness22222.github.io/#section-sheet" style="font-size:0.85rem; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; width:100%;">
               </div>
               <div class="form-group">
-                <label for="kakaoContactUrl" style="font-size:0.83rem; font-weight:700; color:#334155;">💰 * 회비 장부 투명 공개 URL</label>
+                <label for="kakaoContactUrl" style="font-size:0.83rem; font-weight:600; color:#334155;">회비 장부 투명 공개 URL</label>
                 <input type="text" id="kakaoContactUrl" value="https://hanjisubusiness22222.github.io/#section-accounting" placeholder="예: https://hanjisubusiness22222.github.io/#section-accounting" style="font-size:0.85rem; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; width:100%;">
               </div>
             </div>
@@ -272,29 +258,28 @@
             <!-- 실제 카카오톡 공지 전문 템플릿 -->
             <div class="form-group">
               <label for="kakaoNoticeText" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <span>📝 카카오톡 발송 전문 (토·일 맞춤 서식)</span>
-                <span style="font-size:0.75rem; color:#64748b;">수정 시 우측 스마트폰 화면에 즉시 반영됩니다</span>
+                <span style="font-weight:600; color:#334155;">카카오톡 발송 전문</span>
+                <span style="font-size:0.75rem; color:#64748b;">수정 시 우측 미리보기에 즉시 반영</span>
               </label>
-              <textarea id="kakaoNoticeText" rows="12" style="font-family: 'Pretendard', sans-serif; font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; padding:12px; border:1px solid #cbd5e1; border-radius:6px; width:100%; box-sizing:border-box;" required></textarea>
+              <textarea id="kakaoNoticeText" rows="12" style="font-family: 'Pretendard', sans-serif; font-size: 0.88rem; line-height: 1.65; white-space: pre-wrap; padding:12px; border:1px solid #cbd5e1; border-radius:8px; width:100%; box-sizing:border-box;" required></textarea>
             </div>
 
             <!-- 발송 & 복사 퀵 액션 영역 -->
             <div class="form-action-wrap" style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
               <!-- 1) 공지 전문 복사 버튼 -->
-              <button type="button" id="btnCopyKakao" class="btn-sheet-primary" style="padding:13px; font-weight:700; font-size:0.95rem; justify-content:center; display:flex; align-items:center; gap:8px; cursor:pointer; background:#2563eb; color:#ffffff; border:none; border-radius:6px; width:100%;">
-                <span>📋</span> <span>공지 전문 복사 (클립보드 저장)</span>
+              <button type="button" id="btnCopyKakao" class="btn-sheet-primary" style="padding:12px; font-weight:700; font-size:0.92rem; justify-content:center; display:flex; align-items:center; gap:8px; cursor:pointer; background:#0f172a; color:#ffffff; border:none; border-radius:8px; width:100%;">
+                <span>공지 전문 클립보드 복사</span>
               </button>
 
               <!-- 2) 발송 대상 단톡방 채널 목록 (아래로 추가/삭제 가능한 동적 구조) -->
-              <div style="background:#fefce8; border:1px solid #fef08a; border-radius:8px; padding:12px 14px;">
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                   <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                    <span style="font-size:0.95rem;">💬</span>
-                    <strong style="font-size:0.86rem; color:#854d0e;">발송 대상 단톡방 채널 관리</strong>
-                    <span id="kakaoRoomCountBadge" style="font-size:0.75rem; background:#fef08a; color:#854d0e; padding:2px 7px; border-radius:10px; font-weight:700;">3개</span>
+                    <strong style="font-size:0.86rem; color:#0f172a;">발송 대상 단톡방 채널 관리</strong>
+                    <span id="kakaoRoomCountBadge" style="font-size:0.74rem; background:#e2e8f0; color:#334155; padding:2px 8px; border-radius:999px; font-weight:700;">3개</span>
                   </div>
-                  <button type="button" id="btnAddKakaoRoom" class="btn-sample-tag" style="background:#2563eb; color:#ffffff; border:none; padding:5px 10px; font-size:0.78rem; font-weight:700; border-radius:5px; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
-                    <span>➕</span> <span>단톡방 추가</span>
+                  <button type="button" id="btnAddKakaoRoom" class="btn-sample-tag" style="background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; padding:5px 10px; font-size:0.78rem; font-weight:600; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                    <span>+ 단톡방 추가</span>
                   </button>
                 </div>
 
@@ -304,17 +289,17 @@
                 </div>
 
                 <!-- 전체 단톡방 발송용 복사 퀵 액션 바 -->
-                <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #fef08a; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                  <span style="font-size:0.75rem; color:#a16207;">채널별 맞춤 공지를 복사하거나, 실제 단톡방 링크 입력 시 바로 열 수 있습니다.</span>
-                  <button type="button" id="btnOpenAllRooms" class="btn-sheet-tool" style="padding:6px 12px; font-size:0.78rem; font-weight:700; border:1px solid #fde047; background:#fee500; color:#1e1b4b; border-radius:5px; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
-                    <span>📋</span> <span>전체 채널 발송용 일괄 복사</span>
+                <div style="margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <span style="font-size:0.75rem; color:#64748b;">채널별 공지를 복사하거나, 실제 단톡방 링크 입력 시 바로 열 수 있습니다.</span>
+                  <button type="button" id="btnOpenAllRooms" class="btn-sheet-tool" style="padding:6px 12px; font-size:0.78rem; font-weight:600; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                    <span>전체 채널 일괄 복사</span>
                   </button>
                 </div>
               </div>
 
               <!-- 안내 가이드 -->
-              <div style="font-size:0.82rem; color:#475569; background:#f8fafc; padding:10px 12px; border-radius:6px; border:1px solid #e2e8f0; display:flex; align-items:flex-start; gap:8px;">
-                <span style="font-size:1rem; flex-shrink:0;">💡</span> <span><strong>단톡방 발송 안내:</strong> 개인정보·스팸 방지를 위해 공개 웹에는 실제 비공개 단톡방 링크 대신 채널명만 기본 저장됩니다. <code>[➕ 단톡방 추가]</code> / <code>[🗑️]</code>로 관리하며, 필요 시 실제 주소를 입력해 <code>[복사·열기]</code>로 사용할 수 있습니다.</span>
+              <div style="font-size:0.8rem; color:#475569; background:#f8fafc; padding:10px 12px; border-radius:8px; border:1px solid #e2e8f0; line-height:1.55;">
+                <strong>단톡방 발송 안내:</strong> 개인정보·스팸 방지를 위해 공개 웹에는 실제 비공개 단톡방 링크 대신 채널명만 기본 저장됩니다. 필요 시 주소를 입력해 복사·열기로 사용할 수 있습니다.
               </div>
             </div>
           </form>
@@ -324,27 +309,26 @@
         <div class="preview-panel-card">
           <div class="preview-mode-switch">
             <div class="mode-buttons">
-              <span class="preview-fixed-tag">💬 관리자 카카오톡(나와의 채팅) 실시간 모바일 프리뷰</span>
+              <span class="preview-fixed-tag">카카오톡 메시지 모바일 미리보기</span>
             </div>
-            <span class="preview-sync-tag">⚡ 실시간 반영</span>
+            <span class="preview-sync-tag">실시간 반영</span>
           </div>
 
           <div class="preview-screen-wrap" id="previewScreenMessenger">
             <div class="kakaotalk-phone-mockup">
               <div class="kt-status-bar">
                 <span class="kt-time" id="ktLiveTime">14:00</span>
-                <div class="kt-phone-icons">5G 📶 98% 🔋</div>
+                <div class="kt-phone-icons">5G · 98%</div>
               </div>
               <div class="kt-chat-header">
                 <div class="kt-chat-info">
-                  <strong>👤 관리자 나와의 채팅 (나에게 보내기)</strong>
-                  <span class="kt-chat-members">독서모임 운영자 (나)</span>
+                  <strong>나와의 채팅</strong>
+                  <span class="kt-chat-members">독서모임 운영자</span>
                 </div>
-                <div class="kt-header-icons">🔍 ≡</div>
+                <div class="kt-header-icons">≡</div>
               </div>
 
               <div class="kt-pinned-notice" id="ktPinnedNotice">
-                <span class="pin-icon">📌</span>
                 <div class="pin-text">
                   <span class="pin-label">공지</span>
                   <strong id="ktPinTitle">[10/03, 04] 모임신청 안내</strong>
@@ -354,15 +338,15 @@
               <div class="kt-messages-area">
                 <div class="kt-msg-date" id="ktMsgDateText">오늘 날짜 (월요일)</div>
                 <div class="kt-msg-bubble-group">
-                  <div class="kt-profile-avatar">📚</div>
+                  <div class="kt-profile-avatar" style="font-size:0.75rem; font-weight:700;">BL</div>
                   <div class="kt-msg-content-box">
-                    <span class="kt-sender-name">독서모임 운영봇 (BookLink)</span>
+                    <span class="kt-sender-name">BookLink 공지</span>
                     <div class="kt-bubble-yellow" id="ktBubbleText">
                       <!-- JS 렌더링 -->
                     </div>
                     <div class="kt-action-buttons">
-                      <a href="https://hanjisubusiness22222.github.io/#section-sheet" class="kt-btn-action" id="ktBtnPreviewApply" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;">📊 등록 회원 명단 바로보기</a>
-                      <a href="https://hanjisubusiness22222.github.io/#section-accounting" class="kt-btn-action" id="ktBtnPreviewContact" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;">💰 회비 장부 대시보드 열기</a>
+                      <a href="https://hanjisubusiness22222.github.io/#section-sheet" class="kt-btn-action" id="ktBtnPreviewApply" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;">등록 회원 명단 바로보기</a>
+                      <a href="https://hanjisubusiness22222.github.io/#section-accounting" class="kt-btn-action" id="ktBtnPreviewContact" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;">회비 장부 대시보드 열기</a>
                     </div>
                     <span class="kt-time-stamp" id="ktTimeStamp">오후 2:00</span>
                   </div>
@@ -373,20 +357,20 @@
 
           <div class="preview-footer-meta">
             <span id="kakaoCharStats">글자 수: 380자</span>
-            <span class="preview-spec-badge">카카오톡 메시지 규격 준수 (최대 1,000자)</span>
+            <span class="preview-spec-badge">최대 1,000자 기준</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         STEP 2) 📝 네이버 카페 스마트에디터 공지 자동화 (토·일 주말 모임)
+         STEP 2) 네이버 카페 스마트에디터 공지 자동화
          =================================================================== -->
     <section id="section-board" class="console-section">
       <div class="section-title-bar">
-        <span class="cred-badge naver-top-badge" style="background:#dcfce7; color:#15803d; border:1px solid #86efac;">STEP 2 · NAVER CAFE SMART EDITOR</span>
-        <h2>📝 네이버 카페 공지 자동화 (매주 토·일 정기모임)</h2>
-        <p>네이버 카페 스마트에디터에 최적화된 <strong>서식(제목, 모임 개요 박스, 토·일 일정표, 자유책 토론 가이드, 신청 가이드)</strong>을 원클릭으로 복사하고 카페 글쓰기 창에 바로 등록합니다.</p>
+        <span class="cred-badge naver-top-badge">02 · 네이버 카페 공지</span>
+        <h2>네이버 카페 공지 작성 및 서식 복사</h2>
+        <p>네이버 카페 스마트에디터에 맞는 제목과 본문 서식을 복사해 카페 글쓰기 창에 바로 붙여넣을 수 있습니다.</p>
       </div>
 
       <div class="broadcast-main-grid">
@@ -394,12 +378,12 @@
         <div class="editor-panel-card">
           <div class="editor-head">
             <div>
-              <span class="section-badge-naver" style="background:#03c75a; color:#ffffff; font-weight:800; font-size:0.75rem; padding:3px 8px; border-radius:4px;">NAVER CAFE COMPOSER</span>
-              <h3>📝 네이버 카페 스마트에디터 작성기</h3>
+              <span class="section-badge-naver">작성기</span>
+              <h3>네이버 카페 게시글 작성</h3>
             </div>
             <div class="editor-head-actions">
-              <button type="button" id="btnNaverDaySat" class="btn-sample-tag active" style="font-weight:700;">토요모임 (강남)</button>
-              <button type="button" id="btnNaverDaySun" class="btn-sample-tag" style="font-weight:700;">일요모임 (종각)</button>
+              <button type="button" id="btnNaverDaySat" class="btn-sample-tag active" style="font-weight:600;">토요모임 (강남)</button>
+              <button type="button" id="btnNaverDaySun" class="btn-sample-tag" style="font-weight:600;">일요모임 (종각)</button>
               <button type="button" id="btnResetNaverTpl" class="btn-sample-tag" title="기본 공지 서식 복원">양식 복원</button>
             </div>
           </div>
@@ -408,17 +392,17 @@
             <!-- 제목 입력 & 제목 복사 -->
             <div class="form-group">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <label for="boardTitle" style="font-weight:700; color:#14532d; margin:0;">게시글 제목</label>
-                <button type="button" id="btnCopyBoardTitle" class="btn-sample-tag" style="color:#03c75a; border-color:#86efac; background:#f0fdf4; cursor:pointer;">📋 제목 복사</button>
+                <label for="boardTitle" style="font-weight:600; color:#334155; margin:0;">게시글 제목</label>
+                <button type="button" id="btnCopyBoardTitle" class="btn-sample-tag" style="color:#0f172a; border-color:#cbd5e1; background:#ffffff; cursor:pointer;">제목 복사</button>
               </div>
-              <input type="text" id="boardTitle" value="[10/03/토]강남 독서모임 436회 공지" style="font-weight:700; font-size:1.02rem; color:#14532d;" required>
+              <input type="text" id="boardTitle" value="[10/03/토]강남 독서모임 436회 공지" style="font-weight:700; font-size:0.98rem; color:#0f172a;" required>
             </div>
 
             <!-- 회차 & 장소 간편 설정 -->
             <div class="form-grid-2">
               <div class="form-group">
                 <label for="boardRound">회차 번호</label>
-                <input type="text" id="boardRound" value="436회" placeholder="예: 436회" style="font-weight:700;">
+                <input type="text" id="boardRound" value="436회" placeholder="예: 436회" style="font-weight:600;">
               </div>
               <div class="form-group">
                 <label for="boardPlace">모임 장소</label>
@@ -429,26 +413,23 @@
             <!-- 게시글 본문 (직접 편집 가능) -->
             <div class="form-group">
               <label for="boardBody" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <span style="font-weight:700; color:#1e293b;">📝 게시글 본문 (네이버 카페 복사용 전문)</span>
-                <span style="font-size:0.75rem; color:#64748b;">수정 시 우측 실제 카페 뷰어 화면에 실시간 반영됩니다</span>
+                <span style="font-weight:600; color:#334155;">게시글 본문</span>
+                <span style="font-size:0.75rem; color:#64748b;">수정 시 우측 카페 미리보기에 반영</span>
               </label>
-              <textarea id="boardBody" rows="15" style="font-family:'Pretendard',sans-serif; font-size:0.9rem; line-height:1.75; white-space:pre-wrap; padding:12px; border:1px solid #cbd5e1; border-radius:6px; width:100%; box-sizing:border-box;" required></textarea>
+              <textarea id="boardBody" rows="15" style="font-family:'Pretendard',sans-serif; font-size:0.9rem; line-height:1.75; white-space:pre-wrap; padding:12px; border:1px solid #cbd5e1; border-radius:8px; width:100%; box-sizing:border-box;" required></textarea>
             </div>
 
-            <div class="naver-smart-actions" style="margin-top:16px; padding:16px; background:#f0fdf4; border:1px solid #86efac; border-radius:10px; display:flex; flex-direction:column; gap:12px;">
+            <div class="naver-smart-actions" style="margin-top:16px; padding:16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; display:flex; flex-direction:column; gap:12px;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <span style="background:#03c75a; color:#ffffff; font-size:0.72rem; font-weight:800; padding:3px 8px; border-radius:4px; letter-spacing:0.5px;">NAVER BRIDGE</span>
-                  <span style="font-size:0.9rem; font-weight:700; color:#14532d;">네이버 카페 스마트에디터 원클릭 글쓰기 솔루션</span>
-                </div>
-                <span style="font-size:0.75rem; color:#15803d;">서식 자동 클립보드 복사 ➔ 카페 글쓰기 새창 연결</span>
+                <span style="font-size:0.88rem; font-weight:700; color:#0f172a;">네이버 카페 스마트에디터 복사 및 이동</span>
+                <span style="font-size:0.75rem; color:#64748b;">서식 복사 후 카페 글쓰기 창 연결</span>
               </div>
               <div class="naver-action-grid" style="display:grid; grid-template-columns: 1fr 1.2fr; gap:10px;">
-                <button type="button" id="btnCopyNaverRich" class="btn-sheet-tool" style="padding:12px; font-size:0.9rem; background:#ffffff; color:#15803d; border:1px solid #86efac; border-radius:6px; cursor:pointer; font-weight:700; display:flex; align-items:center; justify-content:center; gap:6px;">
-                  <span>📋</span> <span>네이버 본문 복사 (Ctrl+V용)</span>
+                <button type="button" id="btnCopyNaverRich" class="btn-sheet-tool" style="padding:11px; font-size:0.88rem; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:8px; cursor:pointer; font-weight:600; display:flex; align-items:center; justify-content:center; gap:6px;">
+                  <span>본문 서식만 복사</span>
                 </button>
-                <button type="button" id="btnOpenNaverWriteDirect" class="btn-sheet-primary" style="padding:12px; font-size:0.9rem; background:#03c75a; color:#ffffff; border:none; border-radius:6px; cursor:pointer; font-weight:700; display:flex; align-items:center; justify-content:center; gap:6px; box-shadow: 0 2px 6px rgba(3, 199, 90, 0.25);">
-                  <span>✍️</span> <span>복사 후 카페 글쓰기 창 열기</span>
+                <button type="button" id="btnOpenNaverWriteDirect" class="btn-sheet-primary" style="padding:11px; font-size:0.88rem; background:#0f172a; color:#ffffff; border:none; border-radius:8px; cursor:pointer; font-weight:700; display:flex; align-items:center; justify-content:center; gap:6px;">
+                  <span>복사 후 카페 글쓰기 열기 ↗</span>
                 </button>
               </div>
             </div>
@@ -459,17 +440,17 @@
         <div class="preview-panel-card">
           <div class="preview-mode-switch">
             <div class="mode-buttons">
-              <span class="preview-fixed-tag">📝 네이버 카페 스마트에디터 실제 뷰어 미리보기</span>
+              <span class="preview-fixed-tag">네이버 카페 게시글 미리보기</span>
             </div>
-            <span class="preview-sync-tag" style="background:#dcfce7; color:#15803d; border-color:#86efac;">🟢 네이버 맞춤 서식</span>
+            <span class="preview-sync-tag">스마트에디터 서식</span>
           </div>
 
           <div class="preview-screen-wrap" id="previewScreenBoard" style="background:#f8fafc; padding:12px;">
-            <div class="naver-cafe-view-container" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+            <div class="naver-cafe-view-container" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden;">
               <!-- 네이버 카페 게시글 상단 헤더 -->
               <div class="naver-cafe-header-bar" style="background:#03c75a; color:#ffffff; padding:10px 16px; display:flex; justify-content:space-between; align-items:center;">
-                <div style="font-size:0.85rem; font-weight:800; display:flex; align-items:center; gap:6px;">
-                  <span>☕</span> <span>주말 독서모임 공식 네이버 카페</span>
+                <div style="font-size:0.84rem; font-weight:700;">
+                  <span>주말 독서모임 공식 네이버 카페</span>
                 </div>
                 <span style="font-size:0.75rem; opacity:0.9;">정기모임 공지게시판</span>
               </div>
@@ -483,48 +464,40 @@
 
           <div class="preview-footer-meta">
             <span id="boardCharStats">글자 수: 620자</span>
-            <span class="preview-spec-badge" id="boardSpecBadge">네이버 카페 스마트에디터 규격 준수</span>
+            <span class="preview-spec-badge" id="boardSpecBadge">스마트에디터 호환</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         STEP 3) 📊 독서모임 등록 회원 명단 (회계 장부 Google Sheets 연동)
+         STEP 3) 독서모임 등록 회원 명단 (회계 장부 Google Sheets 연동)
          =================================================================== -->
     <section id="section-sheet" class="console-section">
       <div class="section-title-bar">
-        <span class="badge-role sheet-badge" style="background:#dcfce7; color:#166534; border:1px solid #bbf7d0; display:inline-block; align-self:flex-start;">STEP 3 · MEMBER LIST</span>
-        <h2>📊 독서모임 등록 회원 명단 (회계 장부 시트 연동)</h2>
-        <p>회계 장부(Google Sheets)의 회비 입금·환불 목록과 단일 원본으로 연동되어, 현재 활동 중인 회원과 탈퇴·환불 현황을 로그인 없이 바로 확인합니다.</p>
+        <span class="cred-badge sheet-badge">03 · 등록 회원 명단</span>
+        <h2>독서모임 등록 회원 명단</h2>
+        <p>회계 장부(Google Sheets)의 회비 입금·환불 목록과 단일 원본으로 연동되어, 현재 활동 중인 회원과 탈퇴·환불 현황을 바로 확인합니다.</p>
       </div>
 
       <!-- 실시간 회계 장부 기반 회원 명단 카드 -->
-      <div class="sheet-real-container" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.06); margin-top:8px;">
+      <div class="sheet-real-container" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; margin-top:4px;">
         <!-- 상단 헤더 & 액션 바 -->
-        <div class="member-action-bar" style="background:#f8fafc; border-bottom:1px solid #e2e8f0; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div style="display:flex; align-items:center; justify-content:center; width:38px; height:38px; background:#dcfce7; border-radius:8px; border:1px solid #bbf7d0; flex-shrink:0;">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="#0F9D58">
-                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
-                <path fill="#ffffff" d="M14 17H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
-              </svg>
+        <div class="member-action-bar" style="background:#f8fafc; border-bottom:1px solid #e2e8f0; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:0.98rem; color:#0f172a;">등록 회원 목록 (장부 연동)</strong>
+              <span id="memberSyncBadge" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; font-size:0.74rem; padding:2px 8px; border-radius:999px; font-weight:600;">시트 연동됨</span>
             </div>
-            <div>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <strong style="font-size:1rem; color:#0f172a;">독서모임 등록 회원 목록 (장부 기반)</strong>
-                <span id="memberSyncBadge" style="background:#dcfce7; color:#15803d; border:1px solid #86efac; font-size:0.75rem; padding:2px 8px; border-radius:12px; font-weight:700;">🟢 회계 장부 연동됨</span>
-              </div>
-              <span id="memberSyncMeta" style="font-size:0.78rem; color:#64748b;">회계 장부 입금·환불 내역 자동 동기화 · 이름 마스킹 보호</span>
-            </div>
+            <span id="memberSyncMeta" style="font-size:0.78rem; color:#64748b;">회계 장부 입금·환불 내역 자동 동기화 · 이름 마스킹 적용</span>
           </div>
 
           <div class="member-action-btns" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="btnRefreshSheetIframe" class="btn-sheet-tool" style="padding:9px 14px; font-size:0.84rem; font-weight:700; background:#ffffff; color:#15803d; border:1px solid #86efac; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
-              <span>🔄</span> <span>명단 새로고침</span>
+            <button type="button" id="btnRefreshSheetIframe" class="btn-sheet-tool" style="padding:8px 14px; font-size:0.83rem; font-weight:600; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+              <span>명단 새로고침</span>
             </button>
-            <a href="https://docs.google.com/spreadsheets/d/1QjELjB_rJuvDJGJ7XpjH3Tt3YKNsEbHh4AwiR6rH0Yc/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="btn-member-apply-link" style="text-decoration:none; padding:9px 16px; font-size:0.86rem; font-weight:800; background:#0f9d58; color:#ffffff; border-radius:6px; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 8px rgba(15,157,88,0.25);">
-              <span>📊</span> <span>장부·회원 시트 원본 열기 ↗</span>
+            <a href="https://docs.google.com/spreadsheets/d/1QjELjB_rJuvDJGJ7XpjH3Tt3YKNsEbHh4AwiR6rH0Yc/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="btn-member-apply-link" style="text-decoration:none; padding:8px 15px; font-size:0.84rem; font-weight:600; background:#0f172a; color:#ffffff; border-radius:8px; display:inline-flex; align-items:center; gap:6px;">
+              <span>Google 시트 원본 열기 ↗</span>
             </a>
           </div>
         </div>
@@ -532,37 +505,37 @@
         <!-- 요약 통계 & 검색/필터 바 -->
         <div class="member-toolbar" style="padding:14px 20px; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; background:#ffffff;">
           <div class="member-stat-pills" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.8rem; font-weight:700; padding:5px 10px; border-radius:8px;">
-              누적 등록 <strong id="memberTotalCount">15</strong>명
+            <span style="background:#f8fafc; color:#334155; border:1px solid #e2e8f0; font-size:0.8rem; font-weight:600; padding:5px 10px; border-radius:8px; font-variant-numeric:tabular-nums;">
+              누적 등록 <strong id="memberTotalCount" style="color:#0f172a;">15</strong>명
             </span>
-            <span style="background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; font-size:0.8rem; font-weight:700; padding:5px 10px; border-radius:8px;">
-              활동 회원 <strong id="memberConfirmedCount">13</strong>명
+            <span style="background:#f8fafc; color:#334155; border:1px solid #e2e8f0; font-size:0.8rem; font-weight:600; padding:5px 10px; border-radius:8px; font-variant-numeric:tabular-nums;">
+              활동 회원 <strong id="memberConfirmedCount" style="color:#059669;">13</strong>명
             </span>
-            <span style="background:#fffbeb; color:#b45309; border:1px solid #fde68a; font-size:0.8rem; font-weight:700; padding:5px 10px; border-radius:8px;">
-              탈퇴·환불 <strong id="memberPendingCount">2</strong>명
+            <span style="background:#f8fafc; color:#334155; border:1px solid #e2e8f0; font-size:0.8rem; font-weight:600; padding:5px 10px; border-radius:8px; font-variant-numeric:tabular-nums;">
+              탈퇴·환불 <strong id="memberPendingCount" style="color:#64748b;">2</strong>명
             </span>
           </div>
 
           <div class="member-search-controls" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1; justify-content:flex-end; min-width:220px;">
-            <select id="memberDivisionFilter" aria-label="회원 상태 필터" style="padding:8px 10px; font-size:0.84rem; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; color:#0f172a; font-weight:600;">
+            <select id="memberDivisionFilter" aria-label="회원 상태 필터" style="padding:8px 10px; font-size:0.84rem; border:1px solid #cbd5e1; border-radius:8px; background:#ffffff; color:#0f172a; font-weight:500;">
               <option value="all">전체 회원</option>
               <option value="active">활동 회원만</option>
               <option value="withdrawn">탈퇴·환불</option>
             </select>
-            <input type="search" id="memberSearchInput" placeholder="회원명, 상태, 가입일 검색..." aria-label="회원 명단 검색" style="padding:8px 12px; font-size:0.84rem; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; min-width:180px; flex:1; max-width:280px;">
+            <input type="search" id="memberSearchInput" placeholder="회원명, 상태, 가입일 검색..." aria-label="회원 명단 검색" style="padding:8px 12px; font-size:0.84rem; border:1px solid #cbd5e1; border-radius:8px; background:#ffffff; min-width:180px; flex:1; max-width:280px;">
           </div>
         </div>
 
         <!-- PC용 테이블 뷰 -->
         <div class="member-table-wrap" style="overflow-x:auto;">
-          <table class="member-roster-table" style="width:100%; border-collapse:collapse; font-size:0.86rem; text-align:left;">
+          <table class="member-roster-table" style="width:100%; border-collapse:collapse; font-size:0.86rem; text-align:left; font-variant-numeric:tabular-nums;">
             <thead>
-              <tr style="background:#f8fafc; color:#475569; border-bottom:1px solid #e2e8f0; font-size:0.8rem;">
-                <th style="padding:10px 16px;">회원번호</th>
-                <th style="padding:10px 12px;">회원명</th>
-                <th style="padding:10px 12px;">납부 회비</th>
-                <th style="padding:10px 12px;">활동 상태</th>
-                <th style="padding:10px 16px; text-align:right;">가입(입금)일</th>
+              <tr style="background:#f8fafc; color:#475569; border-bottom:1px solid #e2e8f0; font-size:0.78rem;">
+                <th style="padding:11px 16px; font-weight:600;">회원번호</th>
+                <th style="padding:11px 12px; font-weight:600;">회원명</th>
+                <th style="padding:11px 12px; font-weight:600;">납부 회비</th>
+                <th style="padding:11px 12px; font-weight:600;">활동 상태</th>
+                <th style="padding:11px 16px; text-align:right; font-weight:600;">가입(입금)일</th>
               </tr>
             </thead>
             <tbody id="memberRosterTbody">
@@ -582,136 +555,128 @@
         </div>
 
         <!-- 하단 실시간 안내 바 -->
-        <div style="padding:12px 20px; background:#f8fafc; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:#64748b; flex-wrap:wrap; gap:8px;">
-          <span>💡 <strong>단일 시트 연동:</strong> 아래 <code>STEP 4 회계 장부</code> 시트의 입금자·환불자 목록에서 회원 명단이 자동으로 생성되며, 공개 화면에서는 이름을 마스킹(예: <code>김*늘</code>)해 표시합니다.</span>
-          <span style="font-weight:700; color:#0f9d58;">Google Sheets Ledger Sync</span>
+        <div style="padding:12px 20px; background:#f8fafc; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; font-size:0.79rem; color:#64748b; flex-wrap:wrap; gap:8px;">
+          <span>아래 회계 장부 시트의 입금자·환불자 목록에서 회원 명단이 자동 생성되며, 공개 화면에서는 이름을 마스킹(예: 김*늘)해 표시합니다.</span>
+          <span style="font-weight:600; color:#475569;">Google Sheets 동기화</span>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         STEP 4) 💰 독서모임 회계 장부 & 재정 투명성 대시보드 (Google Sheets)
+         STEP 4) 독서모임 회계 장부 & 재정 투명성 대시보드 (Google Sheets)
          =================================================================== -->
     <section id="section-accounting" class="console-section">
       <div class="section-title-bar">
-        <span class="badge-role sheet-badge" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; display:inline-block; align-self:flex-start;">STEP 4 · FINANCIAL DASHBOARD</span>
-        <h2>💰 독서모임 회계 장부 &amp; 재정 투명성 대시보드 (Google Sheets 연동)</h2>
-        <p>독서모임의 회비 입출금 내역, 누적 수입/지출 및 현재 운영 잔고를 한눈에 확인하고 투명하게 관리하는 실시간 대시보드입니다.</p>
+        <span class="cred-badge sheet-badge">04 · 회계 장부</span>
+        <h2>회계 장부 및 회비 운영 현황</h2>
+        <p>독서모임의 회비 입출금 내역, 누적 수입·지출 및 현재 운영 잔고를 Google Sheets 원본과 연동해 투명하게 공개합니다.</p>
       </div>
 
       <!-- 상단 컨트롤 및 구글 시트 바로가기 헤더 바 -->
-      <div class="accounting-action-bar" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; box-shadow:0 4px 16px rgba(0,0,0,0.04); margin-top:16px;">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <div style="display:flex; align-items:center; justify-content:center; width:42px; height:42px; background:#eff6ff; border-radius:10px; border:1px solid #bfdbfe;">
-            <span style="font-size:1.4rem;">💰</span>
+      <div class="accounting-action-bar" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-top:4px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:1rem; color:#0f172a;">독서모임 공식 회계 장부</strong>
+            <span class="status-pill status-online" style="font-size:0.74rem; padding:2px 9px;">
+              <span class="status-dot"></span> 실시간 연동됨
+            </span>
           </div>
-          <div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <strong style="font-size:1.05rem; color:#0f172a;">독서모임 공식 회계 장부</strong>
-              <span class="status-pill status-online" style="font-size:0.75rem; padding:3px 10px;">
-                <span class="status-dot"></span> 실시간 시트 연동됨
-              </span>
-            </div>
-            <span style="font-size:0.8rem; color:#64748b;">Google Sheets 공식 스프레드시트 데이터베이스 기반</span>
-          </div>
+          <span style="font-size:0.8rem; color:#64748b;">Google Sheets 스프레드시트 단일 원본 기반</span>
         </div>
 
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <button type="button" id="btnCopyAccountingSheetLink" class="btn-sheet-tool" style="padding:10px 14px; font-size:0.85rem; font-weight:700; background:#ffffff; color:#334155; border:1px solid #cbd5e1; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:6px;">
-            <span>📋</span> <span>장부 링크 복사</span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="btnCopyAccountingSheetLink" class="btn-sheet-tool" style="padding:9px 14px; font-size:0.83rem; font-weight:600; background:#ffffff; color:#334155; border:1px solid #cbd5e1; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+            <span>장부 링크 복사</span>
           </button>
-          <button type="button" id="btnRefreshAccountingSheet" class="btn-sheet-tool" style="padding:10px 14px; font-size:0.85rem; font-weight:700; background:#ffffff; color:#0284c7; border:1px solid #7dd3fc; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:6px;">
-            <span>🔄</span> <span>장부 새로고침</span>
+          <button type="button" id="btnRefreshAccountingSheet" class="btn-sheet-tool" style="padding:9px 14px; font-size:0.83rem; font-weight:600; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:6px;">
+            <span>장부 새로고침</span>
           </button>
-          <a href="https://docs.google.com/spreadsheets/d/1QjELjB_rJuvDJGJ7XpjH3Tt3YKNsEbHh4AwiR6rH0Yc/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" id="btnGoToAccountingSheet" style="text-decoration:none; padding:11px 20px; font-size:0.95rem; font-weight:800; background:linear-gradient(135deg, #0ea5e9, #0284c7); color:#ffffff; border-radius:8px; display:flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(2,132,199,0.35); transition:transform 0.15s ease, box-shadow 0.15s ease;">
-            <span>📊</span> <span>회계 장부 구글 시트 원본 새 창에서 열기 / 편집 ↗</span>
+          <a href="https://docs.google.com/spreadsheets/d/1QjELjB_rJuvDJGJ7XpjH3Tt3YKNsEbHh4AwiR6rH0Yc/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" id="btnGoToAccountingSheet" style="text-decoration:none; padding:9px 16px; font-size:0.85rem; font-weight:600; background:#0f172a; color:#ffffff; border-radius:8px; display:flex; align-items:center; gap:6px;">
+            <span>회계 장부 시트 열기 ↗</span>
           </a>
         </div>
       </div>
 
       <!-- 핵심 KPI 요약 카드 4종 -->
-      <div class="accounting-kpi-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-top:16px;">
+      <div class="accounting-kpi-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-top:4px; font-variant-numeric:tabular-nums;">
         <!-- 카드 1: 현재 운영 잔고 -->
-        <div class="kpi-card kpi-balance" style="background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color:#ffffff; padding:20px; border-radius:12px; box-shadow:0 6px 18px rgba(15,23,42,0.15); border:1px solid rgba(255,255,255,0.08); position:relative; overflow:hidden;">
-          <div style="font-size:0.82rem; font-weight:600; color:#94a3b8; display:flex; justify-content:space-between; align-items:center;">
+        <div class="kpi-card kpi-balance" style="background:#0f172a; color:#ffffff; padding:20px; border-radius:12px; border:1px solid #1e293b;">
+          <div style="font-size:0.8rem; font-weight:500; color:#94a3b8; display:flex; justify-content:space-between; align-items:center;">
             <span>현재 운영 잔고</span>
-            <span style="background:rgba(34,197,94,0.2); color:#4ade80; border:1px solid rgba(34,197,94,0.3); font-size:0.72rem; padding:2px 8px; border-radius:10px; font-weight:700;">운영 흑자</span>
+            <span style="background:rgba(255,255,255,0.1); color:#e2e8f0; font-size:0.7rem; padding:2px 8px; border-radius:999px; font-weight:600;">운영 중</span>
           </div>
-          <div style="font-size:2rem; font-weight:900; margin:10px 0 6px 0; color:#38bdf8; font-family:'Pretendard', sans-serif;" id="kpiCurrentBalance">
+          <div style="font-size:1.85rem; font-weight:800; margin:10px 0 6px 0; color:#ffffff; letter-spacing:-0.02em;" id="kpiCurrentBalance">
             ₩100,000
           </div>
-          <div style="font-size:0.78rem; color:#cbd5e1; display:flex; justify-content:space-between;">
+          <div style="font-size:0.78rem; color:#94a3b8; display:flex; justify-content:space-between;">
             <span>총 입금액 대비 잔여율</span>
             <strong style="color:#f8fafc;" id="kpiBalanceRatio">62.5%</strong>
           </div>
         </div>
 
         <!-- 카드 2: 누적 총 입금액 -->
-        <div class="kpi-card" style="background:#ffffff; padding:20px; border-radius:12px; box-shadow:0 4px 14px rgba(0,0,0,0.04); border:1px solid #e2e8f0; border-top:4px solid #10b981;">
-          <div style="font-size:0.82rem; font-weight:600; color:#64748b; display:flex; justify-content:space-between; align-items:center;">
+        <div class="kpi-card" style="background:#ffffff; padding:20px; border-radius:12px; border:1px solid #e2e8f0;">
+          <div style="font-size:0.8rem; font-weight:500; color:#64748b; display:flex; justify-content:space-between; align-items:center;">
             <span>누적 총 입금액 (회비)</span>
-            <span style="font-size:1.1rem;">📥</span>
           </div>
-          <div style="font-size:1.75rem; font-weight:800; margin:10px 0 6px 0; color:#059669; font-family:'Pretendard', sans-serif;" id="kpiTotalIncome">
+          <div style="font-size:1.7rem; font-weight:800; margin:10px 0 6px 0; color:#0f172a; letter-spacing:-0.02em;" id="kpiTotalIncome">
             ₩160,000
           </div>
           <div style="font-size:0.78rem; color:#64748b; display:flex; justify-content:space-between;">
             <span>등록 인원</span>
-            <strong style="color:#0f172a;" id="kpiIncomeCount">총 8명 완납</strong>
+            <strong style="color:#334155;" id="kpiIncomeCount">총 8명 완납</strong>
           </div>
         </div>
 
         <!-- 카드 3: 누적 총 출금액 -->
-        <div class="kpi-card" style="background:#ffffff; padding:20px; border-radius:12px; box-shadow:0 4px 14px rgba(0,0,0,0.04); border:1px solid #e2e8f0; border-top:4px solid #ef4444;">
-          <div style="font-size:0.82rem; font-weight:600; color:#64748b; display:flex; justify-content:space-between; align-items:center;">
-            <span>누적 총 출금/지출액</span>
-            <span style="font-size:1.1rem;">📤</span>
+        <div class="kpi-card" style="background:#ffffff; padding:20px; border-radius:12px; border:1px solid #e2e8f0;">
+          <div style="font-size:0.8rem; font-weight:500; color:#64748b; display:flex; justify-content:space-between; align-items:center;">
+            <span>누적 총 출금·지출액</span>
           </div>
-          <div style="font-size:1.75rem; font-weight:800; margin:10px 0 6px 0; color:#dc2626; font-family:'Pretendard', sans-serif;" id="kpiTotalExpense">
+          <div style="font-size:1.7rem; font-weight:800; margin:10px 0 6px 0; color:#0f172a; letter-spacing:-0.02em;" id="kpiTotalExpense">
             -₩60,000
           </div>
           <div style="font-size:0.78rem; color:#64748b; display:flex; justify-content:space-between;">
             <span>처리 건수</span>
-            <strong style="color:#0f172a;" id="kpiExpenseCount">3건 지출</strong>
+            <strong style="color:#334155;" id="kpiExpenseCount">3건 지출</strong>
           </div>
         </div>
 
         <!-- 카드 4: 재정 집행률 -->
-        <div class="kpi-card" style="background:#ffffff; padding:20px; border-radius:12px; box-shadow:0 4px 14px rgba(0,0,0,0.04); border:1px solid #e2e8f0; border-top:4px solid #6366f1;">
-          <div style="font-size:0.82rem; font-weight:600; color:#64748b; display:flex; justify-content:space-between; align-items:center;">
+        <div class="kpi-card" style="background:#ffffff; padding:20px; border-radius:12px; border:1px solid #e2e8f0;">
+          <div style="font-size:0.8rem; font-weight:500; color:#64748b; display:flex; justify-content:space-between; align-items:center;">
             <span>회비 집행률</span>
-            <span style="font-size:1.1rem;">📊</span>
           </div>
-          <div style="font-size:1.75rem; font-weight:800; margin:10px 0 0 0; color:#4f46e5; font-family:'Pretendard', sans-serif;" id="kpiExpenseRate">
+          <div style="font-size:1.7rem; font-weight:800; margin:10px 0 0 0; color:#0f172a; letter-spacing:-0.02em;" id="kpiExpenseRate">
             37.5%
           </div>
         </div>
       </div>
 
       <!-- 재정 비율 게이지 바 -->
-      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; margin-top:16px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:0.88rem;">
-          <span style="font-weight:700; color:#1e293b;">⚖️ 예산 운용 밸런스</span>
-          <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.82rem;">
-            <span id="kpiGaugeBalanceLabel" style="color:#0284c7; font-weight:600;">● 현재 잔고: ₩205,000 (68.3%)</span>
-            <span id="kpiGaugeExpenseLabel" style="color:#dc2626; font-weight:600;">● 지출 총액: ₩95,000 (31.7%)</span>
+      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px 20px; margin-top:4px; font-variant-numeric:tabular-nums;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:0.86rem;">
+          <span style="font-weight:700; color:#0f172a;">예산 운용 비율</span>
+          <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.8rem;">
+            <span id="kpiGaugeBalanceLabel" style="color:#0f172a; font-weight:600;">● 현재 잔고: ₩205,000 (68.3%)</span>
+            <span id="kpiGaugeExpenseLabel" style="color:#64748b; font-weight:500;">● 지출 총액: ₩95,000 (31.7%)</span>
           </div>
         </div>
-        <div style="width:100%; height:12px; background:#fee2e2; border-radius:8px; overflow:hidden; display:flex;">
-          <div style="width:68.3%; background:linear-gradient(90deg, #38bdf8, #0284c7); height:100%;" title="잔고 비율: 68.3%"></div>
-          <div style="width:31.7%; background:linear-gradient(90deg, #f87171, #ef4444); height:100%;" title="지출 비율: 31.7%"></div>
+        <div style="width:100%; height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden; display:flex;">
+          <div style="width:68.3%; background:#0f172a; height:100%;" title="잔고 비율: 68.3%"></div>
+          <div style="width:31.7%; background:#94a3b8; height:100%;" title="지출 비율: 31.7%"></div>
         </div>
       </div>
 
       <!-- 최근 입출금 내역 2열 그리드 요약 (모바일 1열 반응형) -->
-      <div class="accounting-tables-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+      <div class="accounting-tables-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:4px; font-variant-numeric:tabular-nums;">
         <!-- 좌측: 최근 입금 내역 -->
-        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #f1f5f9; margin-bottom:12px;">
-            <strong style="color:#0f172a; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
-              <span style="color:#10b981;">📥</span> <span id="incomeTableCountLabel">입금 내역 (총 15건)</span>
+            <strong style="color:#0f172a; font-size:0.94rem;">
+              <span id="incomeTableCountLabel">입금 내역 (총 15건)</span>
             </strong>
-            <span id="incomeTableSumBadge" style="background:#ecfdf5; color:#059669; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:6px; border:1px solid #a7f3d0;">
+            <span id="incomeTableSumBadge" style="background:#f8fafc; color:#059669; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #e2e8f0;">
               합계 ₩300,000
             </span>
           </div>
@@ -719,9 +684,9 @@
             <table style="width:100%; font-size:0.85rem; border-collapse:collapse; text-align:left;">
               <thead>
                 <tr style="color:#64748b; border-bottom:1px solid #f1f5f9; font-size:0.78rem;">
-                  <th style="padding:6px 8px;">일자</th>
-                  <th style="padding:6px 8px;">이름</th>
-                  <th style="padding:6px 8px; text-align:right;">입금액</th>
+                  <th style="padding:6px 8px; font-weight:600;">일자</th>
+                  <th style="padding:6px 8px; font-weight:600;">이름</th>
+                  <th style="padding:6px 8px; text-align:right; font-weight:600;">입금액</th>
                 </tr>
               </thead>
               <tbody id="accountingIncomeTbody">
@@ -734,12 +699,12 @@
         </div>
 
         <!-- 우측: 최근 출금 내역 -->
-        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #f1f5f9; margin-bottom:12px;">
-            <strong style="color:#0f172a; font-size:0.95rem; display:flex; align-items:center; gap:6px;">
-              <span style="color:#ef4444;">📤</span> <span id="expenseTableCountLabel">출금/환불 내역 (총 5건)</span>
+            <strong style="color:#0f172a; font-size:0.94rem;">
+              <span id="expenseTableCountLabel">출금/환불 내역 (총 5건)</span>
             </strong>
-            <span id="expenseTableSumBadge" style="background:#fef2f2; color:#dc2626; font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:6px; border:1px solid #fecaca;">
+            <span id="expenseTableSumBadge" style="background:#f8fafc; color:#475569; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:6px; border:1px solid #e2e8f0;">
               총계 -₩95,000
             </span>
           </div>
@@ -747,15 +712,15 @@
             <table style="width:100%; font-size:0.85rem; border-collapse:collapse; text-align:left;">
               <thead>
                 <tr style="color:#64748b; border-bottom:1px solid #f1f5f9; font-size:0.78rem;">
-                  <th style="padding:6px 8px;">일자</th>
-                  <th style="padding:6px 8px;">이름/항목</th>
-                  <th style="padding:6px 8px; text-align:right;">출금액</th>
+                  <th style="padding:6px 8px; font-weight:600;">일자</th>
+                  <th style="padding:6px 8px; font-weight:600;">이름/항목</th>
+                  <th style="padding:6px 8px; text-align:right; font-weight:600;">출금액</th>
                 </tr>
               </thead>
               <tbody id="accountingExpenseTbody">
-                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.11</td><td style="padding:8px; font-weight:600; color:#0f172a;">강남 스터디룸 대관</td><td style="padding:8px; text-align:right; font-weight:700; color:#dc2626;">-₩25,000</td></tr>
-                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.18</td><td style="padding:8px; font-weight:600; color:#0f172a;">박*윤 (일정취소 환불)</td><td style="padding:8px; text-align:right; font-weight:700; color:#dc2626;">-₩20,000</td></tr>
-                <tr><td style="padding:8px; color:#475569;">2026.10.25</td><td style="padding:8px; font-weight:600; color:#0f172a;">종각 모임 다과·음료</td><td style="padding:8px; text-align:right; font-weight:700; color:#dc2626;">-₩18,000</td></tr>
+                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.11</td><td style="padding:8px; font-weight:600; color:#0f172a;">강남 스터디룸 대관</td><td style="padding:8px; text-align:right; font-weight:700; color:#334155;">-₩25,000</td></tr>
+                <tr style="border-bottom:1px solid #f8fafc;"><td style="padding:8px; color:#475569;">2026.10.18</td><td style="padding:8px; font-weight:600; color:#0f172a;">박*윤 (일정취소 환불)</td><td style="padding:8px; text-align:right; font-weight:700; color:#334155;">-₩20,000</td></tr>
+                <tr><td style="padding:8px; color:#475569;">2026.10.25</td><td style="padding:8px; font-weight:600; color:#0f172a;">종각 모임 다과·음료</td><td style="padding:8px; text-align:right; font-weight:700; color:#334155;">-₩18,000</td></tr>
               </tbody>
             </table>
           </div>
@@ -765,13 +730,13 @@
     </section>
 
     <!-- ===================================================================
-         STEP 5) 📸 모임 책 사진 → 저자 - 책제목 자동 정리기 (Open HASA Vision)
+         STEP 5) 모임 책 사진 → 저자 - 책제목 자동 정리기 (Open HASA Vision)
          =================================================================== -->
     <section id="section-books" class="console-section">
       <div class="section-title-bar">
-        <span class="badge-role sheet-badge" style="background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; display:inline-block; align-self:flex-start;">STEP 5 · AI BOOK COVER ORGANIZER</span>
-        <h2>📸 모임 책 사진 → 저자 - 책제목 자동 정리기</h2>
-        <p>독서모임에서 찍은 책 표지 사진(한 번에 1장씩, 한 장에 여러 권 촬영도 가능)을 올리면 비전 AI가 <strong>저자 - 책제목</strong> 형식으로 자동 추출해 누적 정리해 줍니다.</p>
+        <span class="cred-badge sheet-badge">05 · 책 사진 정리</span>
+        <h2>모임 책 사진 → 저자 - 책제목 자동 정리기</h2>
+        <p>독서모임에서 찍은 책 표지 사진(한 번에 1장씩, 한 장에 여러 권 촬영도 가능)을 올리면 비전 AI가 <strong>저자 - 책제목</strong> 형식으로 자동 추출해 정리해 줍니다.</p>
       </div>
 
       <div class="broadcast-main-grid">
@@ -779,8 +744,8 @@
         <div class="editor-panel-card">
           <div class="editor-head">
             <div>
-              <span style="background:#f3e8ff; color:#6b21a8; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:4px;">PHOTO UPLOADER</span>
-              <h3>📷 책 표지 사진 올리기 (1장 단위)</h3>
+              <span class="section-badge-blue">이미지 업로드</span>
+              <h3>책 표지 사진 올리기 (1장 단위)</h3>
             </div>
             <button type="button" id="btnResetBookPhoto" class="btn-sample-tag" style="display:none;">다른 사진 선택</button>
           </div>
@@ -788,8 +753,7 @@
           <div class="book-upload-zone" id="bookUploadZone">
             <input type="file" id="bookPhotoInput" accept="image/jpeg,image/png,image/webp" aria-label="책 표지 사진 파일 선택" class="book-file-input">
             <div id="bookUploadPrompt" class="book-upload-prompt">
-              <span style="font-size:2.2rem;">📸</span>
-              <strong style="font-size:0.96rem; color:#0f172a;">클릭하거나 책 사진을 이곳에 끌어다 놓으세요</strong>
+              <strong style="font-size:0.95rem; color:#0f172a;">클릭하거나 책 사진을 이곳에 끌어다 놓으세요</strong>
               <span style="font-size:0.8rem; color:#64748b;">JPG · PNG · WEBP 지원 (자동 경량 압축 전송 · 여러 장은 1장씩 차례로 추가)</span>
             </div>
 
@@ -800,12 +764,12 @@
           </div>
 
           <button type="button" id="btnExtractBooks" class="btn-book-extract" disabled>
-            <span>✨</span> <span>AI로 저자 - 책제목 추출하기</span>
+            <span>저자 - 책제목 추출하기</span>
           </button>
 
           <!-- 상태 안내 메시지 (로딩 / 정상 / 빈 결과 / 오류) -->
           <div id="bookOcrStatus" class="book-ocr-status" role="status" aria-live="polite">
-            💡 책 사진을 선택하면 용량을 자동 압축한 뒤 표지의 <strong>저자 - 책제목</strong>을 읽어 우측 목록에 추가합니다.
+            책 사진을 선택하면 용량을 자동 압축한 뒤 표지의 <strong>저자 - 책제목</strong>을 읽어 우측 목록에 추가합니다.
           </div>
         </div>
 
@@ -813,11 +777,11 @@
         <div class="preview-panel-card">
           <div class="preview-mode-switch">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="preview-fixed-tag">📚 정리된 도서 목록</span>
-              <span id="bookCountBadge" style="background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; font-size:0.74rem; font-weight:800; padding:2px 8px; border-radius:999px;">0권</span>
+              <span class="preview-fixed-tag">정리된 도서 목록</span>
+              <span id="bookCountBadge" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; font-size:0.74rem; font-weight:700; padding:2px 8px; border-radius:999px;">0권</span>
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <button type="button" id="btnAddManualBook" class="btn-sample-tag" style="color:#6b21a8; border-color:#d8b4fe; background:#faf5ff; font-weight:700;">➕ 직접 추가</button>
+              <button type="button" id="btnAddManualBook" class="btn-sample-tag" style="color:#0f172a; border-color:#cbd5e1; background:#ffffff; font-weight:600;">+ 직접 추가</button>
               <button type="button" id="btnClearBookList" class="btn-sample-tag" title="목록 전체 비우기">비우기</button>
             </div>
           </div>
@@ -825,15 +789,15 @@
           <!-- 개별 수정 가능한 도서 항목 리스트 -->
           <div id="bookItemsContainer" class="book-items-container">
             <div id="bookEmptyGuide" class="book-empty-guide">
-              아직 추가된 책이 없습니다.<br>좌측에서 책 사진을 올려 추출하거나 <code>[➕ 직접 추가]</code>를 눌러 정리해 보세요.
+              아직 추가된 책이 없습니다.<br>좌측에서 책 사진을 올려 추출하거나 <code>[+ 직접 추가]</code>를 눌러 정리해 보세요.
             </div>
           </div>
 
           <!-- 복사용 최종 텍스트 미리보기 -->
           <div class="form-group" style="margin-top:auto;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-              <label for="bookFormattedOutput" style="margin:0; font-size:0.8rem; font-weight:700; color:#334155;">📋 복사용 최종 서식 (저자 - 책제목)</label>
-              <select id="bookFormatSelect" aria-label="도서 목록 서식 선택" style="padding:4px 8px; font-size:0.76rem; border:1px solid #cbd5e1; border-radius:5px; background:#ffffff; font-weight:600;">
+              <label for="bookFormattedOutput" style="margin:0; font-size:0.8rem; font-weight:600; color:#334155;">복사용 최종 서식 (저자 - 책제목)</label>
+              <select id="bookFormatSelect" aria-label="도서 목록 서식 선택" style="padding:4px 8px; font-size:0.76rem; border:1px solid #cbd5e1; border-radius:6px; background:#ffffff; font-weight:600;">
                 <option value="plain">저자 - 책제목 (기본)</option>
                 <option value="numbered">1. 저자 - 책제목 (번호)</option>
                 <option value="bullet">• 저자 - 책제목 (글머리)</option>
@@ -843,7 +807,7 @@
           </div>
 
           <button type="button" id="btnCopyBookList" class="btn-book-copy">
-            <span>📋</span> <span>저자 - 책제목 전체 복사 (카톡·카페 후기용)</span>
+            <span>저자 - 책제목 전체 복사</span>
           </button>
         </div>
       </div>
@@ -862,6 +826,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261129_06"></script>
+  <script src="app.js?v=20261203_01"></script>
 </body>
 </html>

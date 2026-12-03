@@ -142,8 +142,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (memberMobileCards) {
       memberMobileCards.innerHTML = filtered.map((m) => {
         const badgeStyle = m.status === "활동 회원"
-          ? "background:#dcfce7; color:#166534; border:1px solid #bbf7d0;"
-          : "background:#fef3c7; color:#92400e; border:1px solid #fde68a;";
+          ? "background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0;"
+          : "background:#f8fafc; color:#64748b; border:1px solid #e2e8f0;";
         return `
           <div class="member-mobile-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
@@ -151,10 +151,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 <strong style="font-size:0.92rem; color:#0f172a;">${escapeHtml(m.name)}</strong>
                 <span style="font-size:0.75rem; color:#64748b; margin-left:6px;">${escapeHtml(m.id)}</span>
               </div>
-              <span style="${badgeStyle} font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:999px;">${escapeHtml(m.status)}</span>
+              <span style="${badgeStyle} font-size:0.72rem; font-weight:600; padding:2px 8px; border-radius:999px;">${escapeHtml(m.status)}</span>
             </div>
             <div style="font-size:0.8rem; color:#334155; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-              <span>💳 납부 회비 ${escapeHtml(m.fee)}</span>
+              <span>납부 회비 ${escapeHtml(m.fee)}</span>
               <span style="color:#94a3b8; font-size:0.75rem;">${escapeHtml(m.joinedAt)}</span>
             </div>
           </div>
@@ -611,7 +611,7 @@ ${htmlWithLinks}
       urlInput.placeholder = "실제 채팅방 URL 입력 시 새창 열기 (선택)";
       urlInput.addEventListener("input", () => {
         room.url = urlInput.value.trim();
-        btnAction.innerHTML = room.url ? "<span>🔗</span> <span>복사·열기</span>" : "<span>📋</span> <span>공지 복사</span>";
+        btnAction.innerHTML = room.url ? "<span>복사·열기 ↗</span>" : "<span>공지 복사</span>";
       });
 
       // 액션 버튼 묶음
@@ -622,15 +622,15 @@ ${htmlWithLinks}
       btnAction.type = "button";
       btnAction.className = "btn-room-copy";
       btnAction.title = `${room.name} 발송용 공지 복사`;
-      btnAction.innerHTML = room.url ? "<span>🔗</span> <span>복사·열기</span>" : "<span>📋</span> <span>공지 복사</span>";
+      btnAction.innerHTML = room.url ? "<span>복사·열기 ↗</span>" : "<span>공지 복사</span>";
       btnAction.addEventListener("click", () => {
         const text = kakaoNoticeText ? kakaoNoticeText.value.trim() : "";
         const url = urlInput.value.trim();
         if (url && /^https?:\/\//i.test(url)) {
-          copyTextToClipboard(text, `📋 [${room.name}] 발송용 공지가 복사되었습니다!\n열린 채팅방에 바로 붙여넣기(Ctrl+V)하세요.`);
+          copyTextToClipboard(text, `[${room.name}] 발송용 공지가 복사되었습니다.\n열린 채팅방에 바로 붙여넣기(Ctrl+V)하세요.`);
           window.open(url, "_blank", "noopener,noreferrer");
         } else {
-          copyTextToClipboard(text, `📋 [${room.name}] 발송용 공지가 클립보드에 복사되었습니다!\n카카오톡 해당 채팅방에서 붙여넣기(Ctrl+V)하세요.`);
+          copyTextToClipboard(text, `[${room.name}] 발송용 공지가 클립보드에 복사되었습니다.\n카카오톡 해당 채팅방에서 붙여넣기(Ctrl+V)하세요.`);
         }
       });
 
@@ -638,7 +638,7 @@ ${htmlWithLinks}
       btnDelete.type = "button";
       btnDelete.className = "btn-room-delete";
       btnDelete.title = `${room.name} 삭제`;
-      btnDelete.innerHTML = "🗑️";
+      btnDelete.textContent = "삭제";
       btnDelete.addEventListener("click", () => {
         if (kakaoChatRooms.length <= 1) {
           alert("⚠️ 최소 1개 이상의 발송 채널이 유지되어야 합니다.");
@@ -838,20 +838,20 @@ ${htmlWithLinks}
   if (btnRefreshAccountingSheet) {
     btnRefreshAccountingSheet.addEventListener("click", async () => {
       await reloadAccountingIframe(false);
-      btnRefreshAccountingSheet.textContent = "✔ 갱신 완료!";
+      btnRefreshAccountingSheet.textContent = "갱신 완료";
       setTimeout(() => {
-        btnRefreshAccountingSheet.innerHTML = "<span>🔄</span> <span>장부 새로고침</span>";
+        btnRefreshAccountingSheet.innerHTML = "<span>장부 새로고침</span>";
       }, 1200);
     });
   }
 
   if (btnRefreshSheetIframe) {
     btnRefreshSheetIframe.addEventListener("click", async () => {
-      btnRefreshSheetIframe.textContent = "🔄 동기화 중...";
+      btnRefreshSheetIframe.textContent = "동기화 중...";
       await reloadAccountingIframe(false);
-      btnRefreshSheetIframe.innerHTML = "<span>✔</span> <span>동기화 완료</span>";
+      btnRefreshSheetIframe.innerHTML = "<span>동기화 완료</span>";
       setTimeout(() => {
-        btnRefreshSheetIframe.innerHTML = "<span>🔄</span> <span>명단 새로고침</span>";
+        btnRefreshSheetIframe.innerHTML = "<span>명단 새로고침</span>";
       }, 1200);
     });
   }
@@ -1320,7 +1320,7 @@ ${htmlWithLinks}
       delBtn.type = "button";
       delBtn.className = "btn-room-delete";
       delBtn.title = "이 도서 삭제";
-      delBtn.innerHTML = "🗑️";
+      delBtn.textContent = "삭제";
       delBtn.addEventListener("click", () => {
         extractedBooks = extractedBooks.filter((b) => b.id !== item.id);
         saveExtractedBooks();
@@ -1394,11 +1394,11 @@ ${htmlWithLinks}
         bookPreviewMeta.textContent = `${file.name} (${width}×${height} · 압축 ${kbSize}KB)`;
       }
       if (btnExtractBooks) btnExtractBooks.disabled = false;
-      setBookStatus("", "✔ 사진 준비 완료! 아래 <strong>[✨ AI로 저자 - 책제목 추출하기]</strong> 버튼을 눌러주세요.");
+      setBookStatus("", "사진 준비 완료 — 아래 <strong>[저자 - 책제목 추출하기]</strong> 버튼을 눌러주세요.");
     } catch (err) {
       currentCompressedImageUrl = "";
       if (btnExtractBooks) btnExtractBooks.disabled = true;
-      setBookStatus("error", `⚠️ ${escapeHtml(err.message || "사진 처리 중 오류가 발생했습니다.")}`);
+      setBookStatus("error", `오류: ${escapeHtml(err.message || "사진 처리 중 오류가 발생했습니다.")}`);
     }
   }
 
@@ -1443,8 +1443,8 @@ ${htmlWithLinks}
       if (!currentCompressedImageUrl) return;
       btnExtractBooks.disabled = true;
       const origHtml = btnExtractBooks.innerHTML;
-      btnExtractBooks.innerHTML = "<span>⏳</span> <span>책 표지 분석 중...</span>";
-      setBookStatus("loading", "🔄 비전 AI가 사진 속 책의 <strong>저자 - 책제목</strong>을 읽고 있습니다... (약 3~8초 소요)");
+      btnExtractBooks.innerHTML = "<span>책 표지 분석 중...</span>";
+      setBookStatus("loading", "비전 AI가 사진 속 책의 <strong>저자 - 책제목</strong>을 읽고 있습니다... (약 3~8초 소요)");
 
       try {
         const res = await fetch(BOOK_OCR_API_URL, {
