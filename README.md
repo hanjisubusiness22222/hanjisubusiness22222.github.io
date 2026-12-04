@@ -1,4 +1,4 @@
-# 📚 한지수 개인 홈페이지 & BookLink 독서모임 운영 콘솔
+# 한지수 개인 홈페이지 & BookLink 독서모임 운영 콘솔
 
 > **기술개발연구프로젝트 | 개인 홈페이지 과제**  
 > 자기소개·관심 분야·포트폴리오와 함께, 독서모임 운영진을 위한 정기 모임 공지(카카오톡, 네이버 카페) 작성 자동화, 회계 장부 시트 연동 실시간 회원 명단 조회, 모임 회계 대시보드를 하나로 통합한 웹 페이지입니다.
@@ -17,11 +17,11 @@
 
 ## 2. 주소
 
-* 🌐 **배포 웹사이트 URL (개인 홈페이지)**: **[https://hanjisubusiness22222.github.io/](https://hanjisubusiness22222.github.io/)**
-* 🐙 **GitHub 원격 저장소 (개인 홈페이지)**: **[https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io](https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io)**
-* 🪐 **기말 최종 프로젝트 공개 URL**: **[https://mv-pproject.vercel.app/](https://mv-pproject.vercel.app/)**
-* 📂 **기말 최종 프로젝트 GitHub 저장소**: **[https://github.com/hanjisubusiness22222/MVPproject](https://github.com/hanjisubusiness22222/MVPproject)**
-* 📑 **연동 공식 구글 스프레드시트 (회계 장부 & 회원 목록)**: [구글 스프레드시트 바로가기](https://docs.google.com/spreadsheets/d/1QjELjB_rJuvDJGJ7XpjH3Tt3YKNsEbHh4AwiR6rH0Yc/edit?gid=0#gid=0)
+* **배포 웹사이트 URL (개인 홈페이지)**: **[https://hanjisubusiness22222.github.io/](https://hanjisubusiness22222.github.io/)**
+* **GitHub 원격 저장소 (개인 홈페이지)**: **[https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io](https://github.com/hanjisubusiness22222/hanjisubusiness22222.github.io)**
+* **기말 최종 프로젝트 공개 URL**: **[https://mv-pproject.vercel.app/](https://mv-pproject.vercel.app/)**
+* **기말 최종 프로젝트 GitHub 저장소**: **[https://github.com/hanjisubusiness22222/MVPproject](https://github.com/hanjisubusiness22222/MVPproject)**
+* **연동 공식 구글 스프레드시트 (회계 장부 & 회원 목록)**: [구글 스프레드시트 바로가기](https://docs.google.com/spreadsheets/d/1QjELjB_rJuvDJGJ7XpjH3Tt3YKNsEbHh4AwiR6rH0Yc/edit?gid=0#gid=0)
 
 ---
 
@@ -77,12 +77,12 @@
 
 | 구분 | 주요 명칭 | 핵심 설명 |
 | :--- | :--- | :--- |
-| **INTRO** | **👤 소개 · 관심 분야 · 포트폴리오** | 제작자 자기소개, 관심 분야 3가지, BookLink·기말 최종 프로젝트 링크 및 학기 회고 |
-| **STEP 1** | **💬 카카오톡 공지 자동화** | 이번 주/다음 주 토·일 날짜 자동 계산, 노란 말풍선 실시간 모바일 목업, 발송 채널 추가·삭제 및 원클릭 복사 |
-| **STEP 2** | **📝 네이버 카페 공지 브리지** | 토요반(강남)·일요반(종각) 양식 전환, 스마트에디터 서식 실시간 미리보기, `ClipboardItem` 서식 복사 |
-| **STEP 3** | **📊 등록 회원 명단 (장부 연동)** | 회계 장부 Google Sheets 단일 원본 연동, 활동 회원·탈퇴/환불 자동 구분, 이름 마스킹(`김*늘`), 검색 및 모바일 카드 뷰 |
-| **STEP 4** | **💰 회계 장부 & 재정 대시보드** | 누적 잔고·총수입·총지출·집행률 4종 KPI 카드, 예산 밸런스 게이지, 마스킹 입출금 내역 및 구글 시트 연동 |
-| **STEP 5** | **📸 책 사진 → 저자 - 책제목 정리기** | 책 표지 사진 자동 경량 압축(1280px), Open HASA 비전 모델 연동 `저자 - 책제목` 추출, 누적 편집 및 원클릭 복사 |
+| **INTRO** | **소개 · 관심 분야 · 포트폴리오** | 제작자 자기소개, 관심 분야 3가지, BookLink·기말 최종 프로젝트 링크 및 학기 회고 |
+| **STEP 1** | **카카오톡 공지 자동화** | 이번 주/다음 주 토·일 날짜 자동 계산, 노란 말풍선 실시간 모바일 목업, 발송 채널 추가·삭제 및 원클릭 복사 |
+| **STEP 2** | **네이버 카페 공지 브리지** | 토요반(강남)·일요반(종각) 양식 전환, 스마트에디터 서식 실시간 미리보기, `ClipboardItem` 서식 복사 |
+| **STEP 3** | **등록 회원 명단 (장부 연동)** | 회계 장부 Google Sheets 단일 원본 연동, 활동 회원·탈퇴/환불 자동 구분, 이름 마스킹(`김*늘`), 검색 및 모바일 카드 뷰 |
+| **STEP 4** | **회계 장부 & 재정 대시보드** | 누적 잔고·총수입·총지출·집행률 4종 KPI 카드, 예산 밸런스 게이지, 마스킹 입출금 내역 및 구글 시트 연동 |
+| **STEP 5** | **책 사진 → 저자 - 책제목 정리기** | 책 표지 사진 자동 경량 압축(1280px), Open HASA 비전 모델 연동 `저자 - 책제목` 추출, 누적 편집 및 원클릭 복사 |
 
 ---
 
